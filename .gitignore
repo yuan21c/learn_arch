@@ -3,7 +3,10 @@
 # ============================================
 .superpowers/
 .trae/
-docs/
+docs/*
+!docs/
+!docs/chatgpt-reviews/
+!docs/chatgpt-reviews/**
 
 # 手册辅助脚本（中间文件，不入库）
 scripts/check_book.py
