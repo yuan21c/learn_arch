@@ -35,6 +35,8 @@ qemu-img check /tmp/lab.qcow2
 
 qcow2 是稀疏文件，按需增长，支持快照与 backing file；raw 性能略好但不支持快照。启动一个带安装介质的客体：
 
+有 KVM 且当前用户有权访问 `/dev/kvm` 时，使用硬件加速：
+
 ```bash
 qemu-system-x86_64 \
   -accel kvm -cpu host -m 2048 -smp 2 \
@@ -44,8 +46,21 @@ qemu-system-x86_64 \
   -nographic
 ```
 
-- `-accel kvm` 用硬件加速；没有 KVM 时去掉它退化为 TCG，能跑但很慢。
-- `-cpu host` 把宿主 CPU 特性透传给客体；迁移到不同 CPU 的宿主时改用具体模型。
+没有可用 KVM、但仍想验证客体启动流程时，显式使用 TCG 软件模拟：
+
+```bash
+qemu-system-x86_64 \
+  -accel tcg -m 2048 -smp 2 \
+  -drive file=/tmp/lab.qcow2,if=virtio \
+  -cdrom /path/to/archlinux.iso \
+  -netdev user,id=net0 -device virtio-net-pci,netdev=net0 \
+  -nographic
+```
+
+两套命令的磁盘、内存、SMP、安装介质和网络参数相同，区别只在加速器与 CPU 模型：
+
+- `-accel kvm` 使用硬件虚拟化；`-cpu host` 将宿主 CPU 特性透传给客体。若要在不同 CPU 型号的宿主间迁移，可改用双方都支持的具体 CPU 模型。
+- `-accel tcg` 使用 QEMU 的软件模拟，不依赖 `/dev/kvm`；示例省略 `-cpu host`，由 QEMU 选择当前目标架构的默认 CPU 模型。TCG 通常明显慢于 KVM，更适合验证启动流程而非日常运行。
 - `if=virtio` 是半虚拟化磁盘，性能最好；客体缺 virtio 驱动时会「看不到硬盘」。
 - `-netdev user` 是最简单的 NAT，默认无入站；需要被外部访问时加 `hostfwd` 或改用桥接。
 
@@ -109,7 +124,7 @@ virsh nodedev-reattach pci_0000_01_00_0
 
 ## 失败模式
 
-- **`-accel kvm` 报无权限/无法打开 `/dev/kvm`**：用户不在 `kvm` 组、模块未加载，或宿主 BIOS 未开虚拟化。
+- **`-accel kvm` 报无权限/无法打开 `/dev/kvm`**：用户不在 `kvm` 组、模块未加载，或宿主 BIOS 未开虚拟化；先检查条件，确实不能使用 KVM 时改用正文中的完整 TCG 命令，不要只删掉 `-accel kvm` 而保留 `-cpu host`。
 - **客体启动后找不到硬盘**：`if=virtio` 但客体没有 virtio 驱动；换 `if=ide`/`if=scsi` 验证，或装驱动。
 - **libvirt 域起不来，日志只说 permission denied**：存储池目录属主、SELinux/AppArmor 标签、镜像文件权限；`virsh domstate` 之外看 `/var/log/libvirt/qemu/lab.log`。
 - **默认网络不可用**：`default` 网络没启动或没设 autostart；`virsh net-list --all` 确认。
@@ -145,7 +160,7 @@ virsh pool-list --all
 ## 取舍边界
 
 - **QEMU CLI vs libvirt**：临时实验、单次启动用 CLI 直观；长期管理、快照、网络、远程访问用 libvirt。libvirt 的 XML 最终也是翻译成 QEMU 参数。
-- **KVM vs TCG**：有硬件虚拟化就用 KVM；没有时 TCG 能跑但慢，适合验证流程而非日常使用。
+- **KVM vs TCG**：有硬件虚拟化且可访问 `/dev/kvm` 时用 `-accel kvm -cpu host`；否则可用 `-accel tcg` 软件模拟，省略 `-cpu host`，但性能通常明显更低。
 - **直通 vs virtio**：直通给客体近乎原生的设备性能，但牺牲宿主设备与灵活性；多数场景 virtio 磁盘/网卡已足够。
 - **整卡直通 vs SR-IOV/GVT-g**：整卡简单、兼容性好，但一台客体独占；SR-IOV 能切分虚拟功能，前提是硬件支持；GVT-g 已弃用，不再作为新方案。
 - **qcow2 vs raw**：qcow2 省空间、支持快照；raw 简单、性能略好、便于迁移到其他平台。按是否需要快照选。
@@ -170,6 +185,7 @@ virsh pool-list --all
 4. 网络与存储池：`virsh net-list --all`、`virsh pool-list --all`，说明默认 NAT 与存储池路径；未激活时如何启动与设自启。
 5. 直通推演：给出一块独显直通的三步准备与两条回滚路径；说明为什么必须保留 SSH/串口通道（不实际执行）。
 6. 快照与备份：为一个域创建快照、改一个文件、回退；再说明「主机磁盘损坏」时快照为什么救不了。
+7. 加速器对比：分别检查 KVM 条件并阅读两套启动命令；若环境没有可用 KVM，使用 TCG 命令验证启动参数，并解释为什么 TCG 示例不使用 `-cpu host`。
 
 ## 自检
 
