@@ -21,7 +21,7 @@ unit 文件放在三个位置：`/usr/lib/systemd/system/` 由软件包提供，
 
 | 字段 | 含义 | 常用值 |
 | ------------------ | -------------- | ---------------------------------------- |
-| `Type` | 进程模型 | `simple`、`oneshot`、`notify`、`forking` |
+| `Type` | 进程模型 | `simple`、`exec`、`oneshot`、`notify`、`forking` |
 | `ExecStart` | 启动命令 | 绝对路径加参数 |
 | `User` / `Group` | 运行身份 | 默认 root |
 | `WorkingDirectory` | 工作目录 | 绝对路径 |
@@ -30,7 +30,8 @@ unit 文件放在三个位置：`/usr/lib/systemd/system/` 由软件包提供，
 
 `Type` 的选择：
 
-- `simple`：默认值。systemd 认为主进程 fork 后即就绪，主程序真正启动失败要等到崩溃才会被发现；进程必须留在前台。若希望主程序 exec 成功才算启动，用 `Type=exec`（更严格，推荐）。
+- `simple`：默认值。systemd 在启动作业开始后即继续处理后续作业，不等待 `execve()` 成功；启动阶段的执行失败可能无法在启动作业中及时报告。服务主进程应保持前台运行。
+- `exec`：等待服务二进制成功执行后再继续后续作业；适合需要确认可执行文件成功启动的常驻服务。
 - `oneshot`：进程执行完就退出，适合一次性任务；常用于配合 timer。
 - `notify`：进程通过 `sd_notify` 报告就绪，适合启动慢但需要精确就绪状态的服务。
 
@@ -151,7 +152,7 @@ systemctl list-timers
 - **`OnCalendar` 凭感觉写**：星期、时区、秒字段都可能写错；先用 `systemd-analyze calendar` 看规范化结果与下次触发时间。
 - **忘记 `Persistent=true`**：关机期间错过的任务不会补跑；对备份、清理类任务通常应开启。
 - **把 timer 放用户目录却没开 linger**：没有登录会话时用户级 timer 不运行；`loginctl enable-linger 用户名`。
-- **`Type=simple` 误判就绪**：主程序 exec 后即被视为启动成功，真正失败要等崩溃；需要精确就绪用 `notify` 或 `exec`。
+- **`Type=simple` 与 `exec` 混淆**：`simple` 不等待 `execve()` 成功，`exec` 会等待可执行文件成功启动；若应用还需报告自身初始化完成，再考虑 `notify`。
 - **`WorkingDirectory` 或 `User` 权限不足**：服务启动后立即退出，日志里是权限或路径错误，而不是配置语法错误。
 
 ## 验证与回滚
@@ -176,7 +177,7 @@ journalctl -u demo.service -b --no-pager -n 20
 ## 小结
 
 - service 三段式：`[Unit]` 描述依赖，`[Service]` 定义进程，`[Install]` 决定自启。
-- `Type=oneshot` 适合一次性任务，`simple` 适合常驻进程，`notify` 用于精确就绪。
+- `Type=simple` 适合不要求确认 exec 成功的常驻进程，`exec` 等待可执行文件成功启动，`oneshot` 适合一次性任务，`notify` 用于应用主动报告就绪。
 - `ExecStart` 必须用绝对路径且不经过 shell。
 - timer 用 `OnCalendar` 定时，`Persistent=true` 补跑错过的任务。
 - 启用 timer 而不是 service；service 不必写 `[Install]`。
@@ -192,7 +193,7 @@ journalctl -u demo.service -b --no-pager -n 20
 ## 自检
 
 - [ ] 能写出包含三段的最小 service
-- [ ] 能解释 `simple`、`oneshot`、`notify` 的差别
+- [ ] 能解释 `simple`、`exec`、`oneshot`、`notify` 的差别
 - [ ] 知道 `ExecStart` 为什么不支持 shell 管道
 - [ ] 能写出 timer 并用 `systemd-analyze calendar` 验证
 - [ ] 知道启用 timer 后 service 如何被触发

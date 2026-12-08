@@ -153,7 +153,7 @@ nmap -sT -p 22,80,443 127.0.0.1
 - **dm-verity/integrity**：移除映射需要 root 与重启；验证阶段只用 `/tmp` 文件，失败就删除两个镜像重来。
 - **USBGuard**：锁死时在另一个终端 `sudo systemctl stop usbguard`（这一步不需要键鼠）；把缺的设备补进 `/etc/usbguard/rules.conf` 后再 `systemctl start usbguard`，确认可用才 `enable`。
 - **IMA/TPM**：策略改回 `audit` 或移除策略；PCR 变化导致的解封失败需要回到原引导状态或更新密封策略。
-- **核心转储**：改 `Storage=` 后 `systemctl restart systemd-coredump`，并清理已有转储。
+- **核心转储**：先确认 systemd-coredump 工作模式。旧模式由 `systemd-coredump.socket` 接收请求，并为每次转储启动 `systemd-coredump@.service` 实例；后续实例会读取新配置，无需重启一个常驻的 `systemd-coredump` 服务。systemd 262 引入的新 daemon 模式使用 `systemd-coredumpd.service`，要求内核支持新的 coredump socket protocol；修改配置后按该模式文档重新加载/重启对应 daemon。
 
 ## 取舍边界
 

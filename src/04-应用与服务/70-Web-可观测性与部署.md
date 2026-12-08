@@ -64,16 +64,19 @@ sudo systemctl restart demo
 **请求耗时**不需要 APM，nginx 访问日志就够。默认 combined 格式没有耗时，加一个 `log_format`：
 
 ```nginx
-log_format timed '$remote_addr $status $request_time $upstream_response_time';
+log_format timed '$remote_addr $status $request_time $upstream_response_time $http_x_lab_run';
 access_log /var/log/nginx/timed.log timed;
 ```
 
 ```bash
-for i in $(seq 1 50); do curl -s -o /dev/null http://127.0.0.1/; done
-awk '{print $3}' /var/log/nginx/timed.log | sort -n | awk '{a[NR]=$1} END{print "p95=" a[int(NR*0.95)]}'
+run_id="$(date +%s%N)"
+for i in $(seq 1 50); do
+  curl -s -o /dev/null -H "X-Lab-Run: $run_id" http://127.0.0.1/
+done
+awk -v id="$run_id" '$5 == id {print $3}' /var/log/nginx/timed.log | sort -n | awk '{a[NR]=$1} END {if (NR) {rank=int(0.95*NR); if (rank<0.95*NR) rank++; if (rank<1) rank=1; print "n=" NR, "p95=" a[rank]} else print "no samples"}'
 ```
 
-`$request_time` 是从收到首字节到发送完响应，`$upstream_response_time` 是后端耗时；两者相减就是 nginx 自身的开销。先看分布再看均值——均值会被少量慢请求掩盖。
+`$request_time` 是从读取客户端请求首字节到完成响应发送的总耗时；`$upstream_response_time` 是上游响应耗时，二者差值还可能包含请求体读取、缓冲、连接与响应发送等时间，不能直接称为 Nginx 自身开销。请求标记用于从历史日志中过滤本轮 50 个样本；排序后取最近秩 `ceil(0.95 × N)` 计算 p95，避免把旧日志混入本轮统计。
 
 **单机监控工具**各有分工：
 
