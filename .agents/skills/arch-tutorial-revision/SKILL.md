@@ -31,7 +31,8 @@ description: 基于所属全量审查批次的 FR/IR 证据制定、经用户批
 **Revision 写入范围由所属批次、获批计划和本轮归档职责共同限定**：
 - 项目内容：仅限获批计划逐项列明的文件及其明确修改内容；新增、修改、删除均须在计划文件清单中明确列出。
 - 修订归档：仅限当前批次本轮 Revision 目录中的 `revision-plan.md`、`plan/plan-*.md` 和 `revision-report.md`。
-- 周期记录：仅可按职责向当前批次根目录的 `cycle-log.md` 追加本轮事件摘要。
+- 周期索引：仅可按职责更新当前批次根目录 `manifest.md` 中本阶段负责的 Revision 轮次索引、文档索引及最近更新时间；不得更改周期身份、Full Review 初始记录、IR 索引或重写历史轮次。
+- 周期日志：仅可按职责向当前批次根目录的 `cycle-log.md` 追加本轮事件摘要。
 
 不得修改计划未列明的项目文件；不得修改 `docs/` 下不属于当前全量审查批次或不属于本轮修订归档职责的内容；不得修改其他审查批次、历史审查报告、历史轮次材料或其他目录中的无关文件。不得借 Revision 修改周期级 `issue-register.md` 的正式状态。
 
@@ -49,7 +50,7 @@ description: 基于所属全量审查批次的 FR/IR 证据制定、经用户批
 
 必需文档规范：开始时读取 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、.agents/skills/arch-tutorial-documentation-standards/references/revision-documents.md 和 .agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md。
 
-启动必读清单：周期上下文 manifest.md、baseline.md、issue-register.md、cycle-log.md；最近一次已完成 Incremental Review 的 incremental-review.md 和 issue-status.md；相关 ISSUE 原始 FR/IR 记录；当前项目代码/文档/目录、Git 状态、贡献规范和适用 Skills。历史 revision-plan.md、plan/plan-*.md、revision-report.md 按相关性读取。缺少必读输入、批次身份冲突或状态证据不一致时，不得直接制定计划。
+启动必读清单：周期上下文 `manifest.md`、`baseline.md`、`issue-register.md`、`cycle-log.md`；当前批次 Full Review 正式报告、待修订 FR 原始记录及其证据；当前项目代码/文档/目录、Git 状态、贡献规范和适用 Skills。若本周期已有已完成 Incremental Review，必须读取最近一次已完成轮次的 `incremental-review.md` 和 `issue-status.md`，并读取相关 IR 原始记录；若尚无已完成 Incremental Review，必须检查周期目录并记录核实结果，以 Full Review 正式报告、FR 原始记录、有效 baseline 和初始 `issue-register.md` 作为首次 Revision 输入。历史 `revision-plan.md`、`plan/plan-*.md`、`revision-report.md` 按相关性读取。缺少当前阶段实际必需的输入、批次身份冲突或状态证据不一致时，不得直接制定计划。
 
 技能调用节点：方案讨论必须读取并遵循 .agents/skills/brainstorming/SKILL.md；总体计划和子计划必须读取并遵循 .agents/skills/writing-plans/SKILL.md；涉及代码/实现逻辑时在审查节点读取 .agents/skills/chinese-code-review/SKILL.md；中文教程文档按需读取 .agents/skills/chinese-documentation/SKILL.md；技术、教学和跨章节验证结束后读取并遵循 .agents/skills/verification-before-completion/SKILL.md；创建 commit 前读取并遵循 .agents/skills/chinese-commit-conventions/SKILL.md。
 
@@ -141,7 +142,7 @@ FR 和 IR 均只要求在所属全量审查批次内唯一：
 
 ### 4.3 读取当前批次历史材料
 
-必须读取最近一次已完成 Incremental Review 的 incremental-review.md 和 issue-status.md，以及周期级 issue-register.md、cycle-log.md。上一轮 revision-report.md 是必读历史执行事实；其他历史计划和子计划按相关性读取。
+必须读取周期级 `manifest.md`、`baseline.md`、`issue-register.md`、`cycle-log.md`，以及当前批次 Full Review 正式报告和相关 FR 原始记录。若本周期已有已完成 Incremental Review，必须读取最近一次已完成轮次的 `incremental-review.md`、`issue-status.md` 及相关 IR 原始记录；若尚无已完成 Incremental Review，必须检查周期目录并记录不存在历史 IR 轮次的核实结果，以 Full Review 正式报告、FR 原始记录、有效 baseline 和初始 `issue-register.md` 作为首次 Revision 输入。不得虚构历史 IR，也不得把其他批次的 IR 当作本周期输入。上一轮 `revision-report.md` 是必读历史执行事实；其他历史计划和子计划按相关性读取。
 
 读取当前批次的：
 
@@ -243,11 +244,18 @@ Brainstorming 阶段至少完成：
 - 风险、限制、未决事项和排除范围。
 - 计划文档归档位置。
 
-随后明确等待用户批准。只有用户明确表示“批准/同意按此计划执行”等肯定指令，才可修改计划列明的项目文件。
+Revision 采用总体计划与子计划两级批准流程，必须严格按以下顺序执行：
 
-以下不构成批准：表示理解、提出意见、询问细节、要求修改计划、沉默或 Agent 自行判断。若用户要求调整，更新计划并重新展示受影响部分，再次等待明确批准。
+1. 完成调查、方案讨论和计划设计，编写唯一总体 `revision-plan.md`，列明本轮目标、边界、子计划索引、依赖、执行顺序、总体验收及预计文件影响。
+2. 向用户完整展示总体计划，并明确请求批准。
+3. **只有总体计划获得用户明确批准后，才允许开始编写 `plan/plan-*.md` 子计划。** 总体计划批准仅授权进入子计划编写阶段，不授权执行任何项目修改或子计划。
+4. 按总体计划逐一编写子计划。每份子计划必须明确其交付目标、文件清单、具体步骤、验证和验收标准。
+5. 每份子计划必须单独向用户展示并取得明确批准；未获批准的子计划不得执行。子计划批准仅授权该子计划明确列出的范围。
+6. 仅按依赖顺序执行已单独批准的子计划；不得把总体计划批准视为子计划执行批准，也不得把某个子计划批准扩展到其他子计划。
 
-批准前可继续只读分析和计划修订；不得以测试、格式化、脚本或其他方式间接改变教程内容。
+以下不构成批准：表示理解、提出意见、询问细节、要求修改计划、沉默或 Agent 自行判断。若用户要求调整总体计划或子计划，更新对应文档并重新展示受影响内容，再次等待相应层级的明确批准。
+
+总体计划尚未获批时，只能继续只读分析和总体计划修订；总体计划获批但子计划尚未获批时，只能编写和讨论子计划。任何子计划获批前，均不得以测试、格式化、脚本或其他方式间接改变该子计划范围内的教程内容。
 
 ## 9. 分批实施与变更控制
 
@@ -317,7 +325,7 @@ Revision 可按周期文档规范向 cycle-log.md 追加本轮事件摘要，但
 
 `docs/chatgpt-reviews/<全量审查批次时间戳>/<轮次时间戳>-revision/`
 
-每轮必须包含唯一总体 revision-plan.md、plan/ 下以 plan- 开头的独立子计划，以及唯一最终 revision-report.md。子计划可分别批准，存在依赖时按依赖顺序执行。
+每轮必须包含唯一总体 `revision-plan.md`、`plan/` 下以 `plan-` 开头的独立子计划，以及唯一最终 `revision-report.md`。总体计划必须先获用户明确批准，之后才可编写子计划；每个子计划必须再单独获批后方可执行。存在依赖时按依赖顺序执行。
 
 全量审查批次时间戳和修订轮次时间戳均使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符。批次时间戳必须与全量审查报告及 manifest/baseline 中的正式批次标识一致；轮次时间戳在本轮开始时确定。每轮必须使用独立目录，目录内文件名不再包含时间戳。不得覆盖、移动或重命名历史轮次及其文档。
 
