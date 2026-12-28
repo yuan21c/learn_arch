@@ -40,7 +40,7 @@ description: 对 Linux 与 Arch Linux 教程执行系统性、独立的全量质
 
 ## 2. 必须遵循的前置技能与流程
 
-必需文档规范：开始前读取项目根目录 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、references/full-review-documents.md 和 references/issue-register-and-cycle-log.md。该规范属于项目流程定义，不属于历史审查周期材料。
+必需文档规范：开始前读取项目根目录 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、.agents/skills/arch-tutorial-documentation-standards/references/full-review-documents.md 和 .agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md。该规范属于项目流程定义，不属于历史审查周期材料。
 
 技能调用节点：项目定位和审查策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文审查文档时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成归档前读取并遵循 .agents/skills/verification-before-completion/SKILL.md；仅在用户明确批准创建 commit 后读取 .agents/skills/chinese-commit-conventions/SKILL.md。
 

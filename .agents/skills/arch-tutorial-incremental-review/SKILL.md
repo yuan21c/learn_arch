@@ -17,7 +17,7 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 ## 2. 权限与前置技能
 
-必需文档规范：必须读取 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、references/incremental-review-documents.md 和 references/issue-register-and-cycle-log.md。
+必需文档规范：必须读取 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、.agents/skills/arch-tutorial-documentation-standards/references/incremental-review-documents.md 和 .agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md。
 
 技能调用节点：审查目标和策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文报告时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成前必须读取并遵循 .agents/skills/verification-before-completion/SKILL.md；只有用户明确批准创建 commit 后才读取 .agents/skills/chinese-commit-conventions/SKILL.md。
 

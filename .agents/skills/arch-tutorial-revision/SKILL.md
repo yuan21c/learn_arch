@@ -40,7 +40,7 @@ description: 基于所属全量审查批次的 FR/IR 证据制定、经用户批
 
 ## 3. 前置技能与工作流
 
-必需文档规范：开始时读取 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、references/revision-documents.md 和 references/issue-register-and-cycle-log.md。
+必需文档规范：开始时读取 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、.agents/skills/arch-tutorial-documentation-standards/references/revision-documents.md 和 .agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md。
 
 启动必读清单：周期上下文 manifest.md、baseline.md、issue-register.md、cycle-log.md；最近一次已完成 Incremental Review 的 incremental-review.md 和 issue-status.md；相关 ISSUE 原始 FR/IR 记录；当前项目代码/文档/目录、Git 状态、贡献规范和适用 Skills。历史 revision-plan.md、plan/plan-*.md、revision-report.md 按相关性读取。缺少必读输入、批次身份冲突或状态证据不一致时，不得直接制定计划。
 
@@ -254,7 +254,7 @@ Brainstorming 阶段至少完成：
 
 不得将新发现的独立问题伪装成原问题已解决；应记录并交由增量审查追踪，除非用户另行批准纳入当前范围。
 
-## 10. 验证与问题状态更新
+## 10. 验证与 ISSUE 状态建议
 
 ### 10.1 技术验证
 根据修改类型执行适当验证：官方文档/手册/Arch Wiki/上游资料核对、版本条件检查、命令实测、脚本检查、配置语法验证、Markdown 链接检查、构建和测试。记录实际执行的命令、环境、结果和证据。无法执行的验证标记为未执行及原因，不得写成通过。
@@ -265,7 +265,7 @@ Brainstorming 阶段至少完成：
 ### 10.3 跨章节回归
 检查相关概念、术语、命令、参数、配置、先修关系、目录导航、示例、附件和实践项目。不能只检查直接修改文件。
 
-### 10.4 状态判定
+### 10.4 状态建议与复核交接
 
 Revision 负责记录执行事实、验证结果和状态建议，不拥有 ISSUE 正式状态裁定权。不得在本阶段修改周期级 issue-register.md 的正式状态，也不得将问题正式标记为“已解决”或“不再适用”。
 
