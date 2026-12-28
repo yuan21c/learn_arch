@@ -26,17 +26,24 @@ description: 基于所属全量审查批次的 FR/IR 证据制定、经用户批
 
 ### 2.1 分析和计划阶段
 
-允许读取项目、Git 状态、历史报告、相关技术资料；允许在对应全量基线归档目录中创建本轮修订计划及分析文档。
+允许读取项目、Git 状态、历史报告、相关技术资料；允许在所属全量审查批次的本轮 Revision 归档目录中创建本轮修订计划及分析文档。
 
-禁止在用户批准前修改教程正文、示例、脚本、配置、构建/CI、导航或其他项目实现文件。不得为了执行计划而覆盖、暂存、丢弃或提交用户已有修改。
+**Revision 写入范围由所属批次、获批计划和本轮归档职责共同限定**：
+- 项目内容：仅限获批计划逐项列明的文件及其明确修改内容；新增、修改、删除均须在计划文件清单中明确列出。
+- 修订归档：仅限当前批次本轮 Revision 目录中的 `revision-plan.md`、`plan/plan-*.md` 和 `revision-report.md`。
+- 周期记录：仅可按职责向当前批次根目录的 `cycle-log.md` 追加本轮事件摘要。
+
+不得修改计划未列明的项目文件；不得修改 `docs/` 下不属于当前全量审查批次或不属于本轮修订归档职责的内容；不得修改其他审查批次、历史审查报告、历史轮次材料或其他目录中的无关文件。不得借 Revision 修改周期级 `issue-register.md` 的正式状态。
+
+不得为了执行计划而覆盖、暂存、丢弃或提交用户已有修改。
 
 ### 2.2 执行阶段
 
 只有用户对明确展示的计划作出清晰、肯定的执行批准后，才能实施计划中列明的修改。批准仅覆盖列出的文件、章节、内容和操作。
 
-执行过程中若发现需要扩大文件范围、改变技术路线、调整章节结构、引入依赖或改变验收标准，必须暂停受影响工作，说明原因、影响和新方案，并取得补充批准。
+执行过程中若发现需要扩大文件范围、改变技术路线、调整章节结构、引入依赖或改变验收标准，必须暂停受影响工作，说明原因、影响和新方案，并取得补充批准。计划外发现应记录证据和建议，不得自行扩大修改范围。
 
-任何 GitHub 远程文件创建、更新、删除、提交或推送，必须另外向用户说明具体操作、文件、影响和目标分支并取得明确批准；对计划的批准不自动等于远程 Git 写入批准。沉默、理解、讨论意见或要求解释均不构成批准。
+所有项目文件写入必须逐项落在获批计划的文件清单和内容范围内；Revision 归档写入必须遵守第 2.1 节所列目录与文件白名单。
 
 ## 3. 前置技能与工作流
 
@@ -44,7 +51,7 @@ description: 基于所属全量审查批次的 FR/IR 证据制定、经用户批
 
 启动必读清单：周期上下文 manifest.md、baseline.md、issue-register.md、cycle-log.md；最近一次已完成 Incremental Review 的 incremental-review.md 和 issue-status.md；相关 ISSUE 原始 FR/IR 记录；当前项目代码/文档/目录、Git 状态、贡献规范和适用 Skills。历史 revision-plan.md、plan/plan-*.md、revision-report.md 按相关性读取。缺少必读输入、批次身份冲突或状态证据不一致时，不得直接制定计划。
 
-技能调用节点：方案讨论必须读取并遵循 .agents/skills/brainstorming/SKILL.md；总体计划和子计划必须读取并遵循 .agents/skills/writing-plans/SKILL.md；涉及代码/实现逻辑时在审查节点读取 .agents/skills/chinese-code-review/SKILL.md；中文教程文档按需读取 .agents/skills/chinese-documentation/SKILL.md；技术、教学和跨章节验证结束后读取并遵循 .agents/skills/verification-before-completion/SKILL.md；只有用户明确批准创建 commit 后才读取 .agents/skills/chinese-commit-conventions/SKILL.md。
+技能调用节点：方案讨论必须读取并遵循 .agents/skills/brainstorming/SKILL.md；总体计划和子计划必须读取并遵循 .agents/skills/writing-plans/SKILL.md；涉及代码/实现逻辑时在审查节点读取 .agents/skills/chinese-code-review/SKILL.md；中文教程文档按需读取 .agents/skills/chinese-documentation/SKILL.md；技术、教学和跨章节验证结束后读取并遵循 .agents/skills/verification-before-completion/SKILL.md；创建 commit 前读取并遵循 .agents/skills/chinese-commit-conventions/SKILL.md。
 
 开始正式修订前，必须在当前环境发现并完整读取：
 - `superpowers-zh` 的 `brainstorming` Skill。
@@ -354,13 +361,9 @@ Revision 可按周期文档规范向 cycle-log.md 追加本轮事件摘要，但
 
 ## 13. Git 与提交规范
 
-项目提交规范优先于 writing-plans 中的通用提交示例。计划中的 Commit 步骤只有在用户另行明确授权后才能执行；计划批准不等于 GitHub 写入或提交授权。
+项目提交规范优先于 writing-plans 中的通用提交示例。Commit 内容必须遵守第 2 节写入白名单：项目文件仅限获批计划明确列出的文件和内容；归档文件仅限本轮 Revision 计划、子计划、执行报告及获准追加的周期日志。不得提交用户已有的未纳入本轮范围的修改，也不得夹带其他批次或目录的文件。
 
-
-
-是否创建 commit 由用户明确要求和授权决定，不得默认提交。任何 GitHub 远程写入必须事先说明具体操作、影响和目标分支并取得明确批准。
-
-如获准创建 commit，必须发现并完整读取 `superpowers-zh` 的 `chinese-commit-conventions`，按其规范编写；无法读取时不得猜测。提交不会更新全量基线。不得自动 push、改写历史或包含批准范围外的文件。
+创建 commit 前必须发现并完整读取 `superpowers-zh` 的 `chinese-commit-conventions`，按其规范编写；无法读取时不得猜测。提交不会更新全量基线。不得自动 push、切换/重置分支或改写 Git 历史。
 
 ## 14. 完成标准与汇报
 

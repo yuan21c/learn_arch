@@ -19,17 +19,19 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 必需文档规范：必须读取 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、.agents/skills/arch-tutorial-documentation-standards/references/incremental-review-documents.md 和 .agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md。
 
-技能调用节点：审查目标和策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文报告时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成前必须读取并遵循 .agents/skills/verification-before-completion/SKILL.md；只有用户明确批准创建 commit 后才读取 .agents/skills/chinese-commit-conventions/SKILL.md。
+技能调用节点：审查目标和策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文报告时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成前必须读取并遵循 .agents/skills/verification-before-completion/SKILL.md；创建 commit 前读取并遵循 .agents/skills/chinese-commit-conventions/SKILL.md。
 
-允许读取项目、Git 历史、差异、测试/构建结果及历史审查材料；允许在对应基线归档目录中创建本轮审查工作文档。
+允许读取项目、Git 历史、差异、测试/构建结果及当前全量审查批次的历史审查材料；允许在所属批次归档范围内创建和维护本轮审查工作文档。
 
-禁止修改教程正文、示例、脚本、配置、构建/CI、项目元数据及其他被审查对象；禁止自动格式化、删除、移动或重命名项目文件；禁止提交、推送、切换/重置分支或改写历史。
+**写入白名单仅限当前有效全量审查批次目录**：`docs/chatgpt-reviews/<所属全量审查批次标识>/`。允许新增或修改当前 IR 轮次目录中的 `incremental-review.md`、`issue-status.md`，并按职责更新批次根目录的 `issue-register.md` 和 `cycle-log.md`。除此之外，不得修改该批次内其他历史文档；不得修改 `docs/` 下其他批次或其他无关文档，也不得修改 `.agents/`、教程正文或其他项目文件。
+
+禁止修改教程正文、示例、脚本、配置、构建/CI、项目元数据及其他被审查对象；禁止自动格式化、删除、移动或重命名项目文件；禁止推送、切换/重置分支或改写 Git 历史。
 
 开始正式审查前，必须在当前环境发现并完整读取 `superpowers-zh` 的 `brainstorming` Skill，并实际遵循其流程，澄清目标、审查边界、变化风险和分析策略。无法发现、读取或调用时，说明具体原因并暂停正式审查，不得伪造执行记录。
 
 调用前先调查当前仓库、所属周期文档、固定基线和累计变化，复用已有事实与已确认决策，不重复询问已有答案。Brainstorming 应聚焦累计变化的性质、风险、可能的间接影响、问题复核范围和审查策略；存在多种实质不同的审查路径时，说明取舍并提出推荐，确认本轮审查范围与策略后再执行。
 
-项目级指令和用户明确约束优先。任何 GitHub 远程写入必须先向用户说明文件、操作、影响和目标分支，并获得明确批准；审查本身不包含远程写入授权。
+项目级指令和用户明确约束优先。所有写入均须遵守本节写入白名单；不得将审查发现解释为修改教程或其他项目内容的依据。
 
 ## 3. 定位所属全量审查批次及有效基线
 
@@ -253,7 +255,7 @@ Git diff 只用于发现变化，不直接决定最终审查范围。每项重�
 
 ## 10. 严格禁止事项
 
-禁止修改教程、示例、脚本、配置、构建/CI 和其他项目实现；禁止格式化或批量重写；禁止提交、推送、切换/重置分支和改写历史；禁止覆盖历史报告；禁止将增量报告、修订报告、普通提交或当前 HEAD 设为新基线；禁止因某文件未直接变化而忽略间接影响；禁止在证据不足时关闭问题；禁止跨批次混用 FR/IR 编号或问题状态；禁止将某个固定目录结构作为通用基线定位条件。
+禁止修改教程、示例、脚本、配置、构建/CI 和其他项目实现；禁止格式化或批量重写；禁止推送、切换/重置分支和改写历史；禁止覆盖历史报告；禁止将增量报告、修订报告、普通提交或当前 HEAD 设为新基线；禁止因某文件未直接变化而忽略间接影响；禁止在证据不足时关闭问题；禁止跨批次混用 FR/IR 编号或问题状态；禁止将某个固定目录结构作为通用基线定位条件。
 
 ## 11. 完成标准与周期完成判定
 

@@ -32,17 +32,19 @@ description: 对 Linux 与 Arch Linux 教程执行系统性、独立的全量质
 
 ### 权限边界
 
-允许读取项目文件、当前 Git 状态、构建配置、测试和相关技术资料；允许按项目既有约定创建本轮审查工作文档。
+允许读取项目文件、当前 Git 状态、构建配置、测试和相关技术资料；允许创建和维护本轮全量审查批次目录内的审查文档。
 
-禁止修改教程正文、示例代码、脚本、配置、构建/CI、项目元数据及其他被审查对象；禁止自动格式化、删除、移动或重命名项目文件；禁止提交、推送、切换/重置分支或改写 Git 历史。
+**写入白名单仅限本轮全量审查批次目录**：`docs/chatgpt-reviews/<本轮全量审查批次标识>/`。只允许在该目录内新增或修改本轮全量审查所需文档；不得修改其他审查批次、`docs/` 下其他文档、`.agents/` 或其他目录中的文件。
 
-项目级指令或用户明确约束优先于本 Skill。任何需要超出审查文档范围的写入，必须先向用户说明文件、内容、影响并取得明确批准。不得将“审查需要”解释为修复授权。
+禁止修改教程正文、示例代码、脚本、配置、构建/CI、项目元数据及其他被审查对象；禁止自动格式化、删除、移动或重命名项目文件；禁止推送、切换/重置分支或改写 Git 历史。
+
+项目级指令或用户明确约束优先于本 Skill。不得将“审查需要”解释为修复授权。
 
 ## 2. 必须遵循的前置技能与流程
 
 必需文档规范：开始前读取项目根目录 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、.agents/skills/arch-tutorial-documentation-standards/references/full-review-documents.md 和 .agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md。该规范属于项目流程定义，不属于历史审查周期材料。
 
-技能调用节点：项目定位和审查策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文审查文档时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成归档前读取并遵循 .agents/skills/verification-before-completion/SKILL.md；仅在用户明确批准创建 commit 后读取 .agents/skills/chinese-commit-conventions/SKILL.md。
+技能调用节点：项目定位和审查策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文审查文档时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成归档前读取并遵循 .agents/skills/verification-before-completion/SKILL.md；创建 commit 前读取并遵循 .agents/skills/chinese-commit-conventions/SKILL.md。
 
 必需技能无法读取时，说明原因并暂停受其约束的步骤；条件技能仅在触发条件成立时调用。
 
@@ -256,11 +258,13 @@ Revision 和 Incremental Review 的轮次时间戳也统一使用 24 小时制 `
 
 若不满足建立基线的条件，应明确标记“未建立有效基线”及原因，不得创建伪基线。后续增量审查必须明确指定并读取本批次的有效基线。全量审查本身不负责读取或追踪此前的全量/增量审查记录。
 
-## 9. Git 与用户授权
+## 9. Git 与提交规范
 
-审查报告写入本地工作区不代表获得向远程仓库写入的授权。任何 GitHub 远程文件创建、更新、删除、提交或推送，必须先向用户说明具体文件、操作、影响和目标分支，并取得明确批准。不得将沉默、理解或对审查任务的同意视为 GitHub 写入授权。
+本 Skill 的 Git 写入范围与第 1 节权限白名单一致。归档提交只能包含本轮全量审查批次目录内的审查文档；不得夹带用户已有修改或其他范围的文件。
 
-如获准创建 commit，必须发现并完整读取 `superpowers-zh` 的 `chinese-commit-conventions`，按其规范编写；无法读取时不得自行猜测规范。commit 不是审查基线。
+创建 commit 前必须发现并完整读取 `superpowers-zh` 的 `chinese-commit-conventions`，按其规范编写；无法读取时不得自行猜测规范。提交不会改变本轮审查基线。
+
+不得自动 push、切换/重置分支或改写 Git 历史。
 
 ## 10. 完成标准
 
