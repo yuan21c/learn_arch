@@ -267,18 +267,18 @@ Brainstorming 阶段至少完成：
 
 ### 10.4 状态判定
 
-Revision 只能在 revision-report.md 记录执行事实、验证结果和状态建议，不得正式更新周期级 issue-register.md，也不得将 ISSUE 正式标记为已解决。下一轮 Incremental Review 必须基于当前项目状态复核 Revision 证据，再更新权威台账。若验收发现缺陷、回归或证据不足，停止当前修订范围，将事实和证据写入 revision-report.md，交由下一轮 Incremental Review 复核；不得在当前 Revision 扩大修复。
-按证据更新当前批次 FR/IR：
-- 未解决：未有效处理。
-- 部分解决：仍有部分影响或范围未覆盖。
-- 已解决：原问题的全部验收条件均有证据通过。
-- 回归：已解决问题再次出现。
-- 不再适用：有项目变化证据证明不再适用。
-- 待验证：已修改但缺少充分验证。
+Revision 负责记录执行事实、验证结果和状态建议，不拥有 ISSUE 正式状态裁定权。不得在本阶段修改周期级 issue-register.md 的正式状态，也不得将问题正式标记为“已解决”或“不再适用”。
 
-“已修改”不等于“已解决”。每项记录修订前后状态、完整问题引用、修改文件/位置、内容摘要、验证方法、实际结果、证据、残留和后续建议。
+每项 ISSUE 在 revision-report.md 中记录：
+- 修订前状态（引用周期级 issue-register.md）。
+- 本轮实际修改和验证事实。
+- 当前证据、残留影响及失败/未执行验证。
+- 建议状态及建议理由。
+- 下一轮 Incremental Review 必须复核的事项。
 
-状态更新只影响所属全量审查批次，不得修改或覆盖其他批次的问题记录。
+Revision 验收发现缺陷、回归、证据不足或未达到验收条件时，停止当前修订范围，不在本轮继续扩大修复；将事实和证据写入 revision-report.md，交由下一轮 Incremental Review 复核。下一轮 Incremental Review 基于当前项目状态重新验证后，负责正式更新 issue-register.md 和本轮 issue-status.md。
+
+Revision 可按周期文档规范向 cycle-log.md 追加本轮事件摘要，但不得借日志更新 ISSUE 正式状态。
 
 ## 11. 基线、修订循环与批次切换
 
@@ -308,9 +308,7 @@ Revision 只能在 revision-report.md 记录执行事实、验证结果和状态
 
 `docs/chatgpt-reviews/<全量审查批次时间戳>/<轮次时间戳>-revision/`
 
-每轮至少包含：
-- `revision-plan.md`：本轮修订计划。
-- `revision-report.md`：本轮修订结果和验证报告。
+每轮必须包含唯一总体 revision-plan.md、plan/ 下以 plan- 开头的独立子计划，以及唯一最终 revision-report.md。子计划可分别批准，存在依赖时按依赖顺序执行。
 
 全量审查批次时间戳和修订轮次时间戳均使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符。批次时间戳必须与全量审查报告及 manifest/baseline 中的正式批次标识一致；轮次时间戳在本轮开始时确定。每轮必须使用独立目录，目录内文件名不再包含时间戳。不得覆盖、移动或重命名历史轮次及其文档。
 

@@ -9,10 +9,10 @@ description: Use when creating, reviewing, updating, or handing off documents pr
 本 Skill 定义 Full Review、Incremental Review 和 Revision 产出文档的通用质量契约，统一文档身份、证据、状态语义、维护权限和交接要求。三个阶段 Skill 仍负责阶段流程、权限、触发条件和阶段决策。本 Skill 不授予修改项目实现或 GitHub 写入权限。
 
 执行三个项目审查工作流时，必须读取本文件，并按阶段读取：
-- Full Review：references/full-review-documents.md
-- Incremental Review：references/incremental-review-documents.md
-- Revision：references/revision-documents.md
-- 涉及周期 ISSUE 台账或日志时：references/issue-register-and-cycle-log.md
+- Full Review：.agents/skills/arch-tutorial-documentation-standards/references/full-review-documents.md
+- Incremental Review：.agents/skills/arch-tutorial-documentation-standards/references/incremental-review-documents.md
+- Revision：.agents/skills/arch-tutorial-documentation-standards/references/revision-documents.md
+- 涉及周期 ISSUE 台账或日志时：.agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md
 
 路径均从项目根目录开始。
 

@@ -218,7 +218,7 @@ ChatGPT 独立生成的全量审查批次统一归档到：
 
 ```text
 docs/
-└── reviews/
+└── chatgpt-reviews/
     └── <全量审查批次时间戳>/
         ├── <全量审查报告及基线材料>
         ├── <轮次时间戳>-revision/
