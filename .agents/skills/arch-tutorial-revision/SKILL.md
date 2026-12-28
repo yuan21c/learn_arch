@@ -40,6 +40,12 @@ description: 基于所属全量审查批次的 FR/IR 证据制定、经用户批
 
 ## 3. 前置技能与工作流
 
+必需文档规范：开始时读取 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、references/revision-documents.md 和 references/issue-register-and-cycle-log.md。
+
+启动必读清单：周期上下文 manifest.md、baseline.md、issue-register.md、cycle-log.md；最近一次已完成 Incremental Review 的 incremental-review.md 和 issue-status.md；相关 ISSUE 原始 FR/IR 记录；当前项目代码/文档/目录、Git 状态、贡献规范和适用 Skills。历史 revision-plan.md、plan/plan-*.md、revision-report.md 按相关性读取。缺少必读输入、批次身份冲突或状态证据不一致时，不得直接制定计划。
+
+技能调用节点：方案讨论必须读取并遵循 .agents/skills/brainstorming/SKILL.md；总体计划和子计划必须读取并遵循 .agents/skills/writing-plans/SKILL.md；涉及代码/实现逻辑时在审查节点读取 .agents/skills/chinese-code-review/SKILL.md；中文教程文档按需读取 .agents/skills/chinese-documentation/SKILL.md；技术、教学和跨章节验证结束后读取并遵循 .agents/skills/verification-before-completion/SKILL.md；只有用户明确批准创建 commit 后才读取 .agents/skills/chinese-commit-conventions/SKILL.md。
+
 开始正式修订前，必须在当前环境发现并完整读取：
 - `superpowers-zh` 的 `brainstorming` Skill。
 - `superpowers-zh` 的 `writing-plans` Skill。
@@ -64,6 +70,8 @@ description: 基于所属全量审查批次的 FR/IR 证据制定、经用户批
 
 ## 4. 全量审查批次、基线与当前状态
 
+周期级 issue-register.md 是唯一权威 ISSUE 台账；Revision 启动时读取但不得直接更新其正式状态。cycle-log.md 是周期事件日志，Revision 只追加本轮事件摘要。
+
 ### 4.1 定位所属批次和基线
 
 正常修订必须识别所属的全量审查批次，并确认该批次建立的基线仍然有效且尚未被新的全量审查替代。
@@ -72,13 +80,11 @@ description: 基于所属全量审查批次的 FR/IR 证据制定、经用户批
 
 不得仅根据目录名、文件名、修改时间或 Git 提交时间推断批次身份。目录结构只用于定位文件，不是批次身份的唯一依据。
 
-本项目的全量审查批次根目录统一为 `docs/reviews/<全量审查批次时间戳>/`。全量审查报告及基线材料位于该根目录。修订材料必须归档在所属批次根目录下独立的轮次子目录中：
+本项目的全量审查批次根目录统一为 `docs/chatgpt-reviews/<全量审查批次时间戳>/`。全量审查报告及基线材料位于该根目录。修订材料必须归档在所属批次根目录下独立的轮次子目录中：
 
-`docs/reviews/<全量审查批次时间戳>/revision-<轮次时间戳>/`
+`docs/chatgpt-reviews/<全量审查批次时间戳>/<轮次时间戳>-revision/`
 
-每轮目录至少包含：
-- `revision-plan.md`：本轮经用户批准的修订计划。
-- `revision-report.md`：本轮实际修改、验证和状态更新报告。
+每轮目录必须包含唯一总体 revision-plan.md、plan/ 下以 plan- 开头的独立子计划，以及唯一最终 revision-report.md。子计划可独立批准并按依赖顺序执行。
 
 批次时间戳和轮次时间戳均使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符。批次时间戳在所属全量审查周期内保持不变；每轮修订使用新的轮次时间戳和独立目录。目录内文件名不再包含时间戳。创建前必须检查目标目录和文件，禁止覆盖历史轮次。
 
@@ -127,6 +133,8 @@ FR 和 IR 均只要求在所属全量审查批次内唯一：
 修订必须保留原问题编号，不得因修改、转移、拆分状态记录或重新验证而重新编号。若一个问题确实需要拆分为多个独立问题，应保留原问题记录及其历史关系，并将新发现交由增量审查正式登记，不得私自创建与正式审查编号体系冲突的新 FR/IR。
 
 ### 4.3 读取当前批次历史材料
+
+必须读取最近一次已完成 Incremental Review 的 incremental-review.md 和 issue-status.md，以及周期级 issue-register.md、cycle-log.md。上一轮 revision-report.md 是必读历史执行事实；其他历史计划和子计划按相关性读取。
 
 读取当前批次的：
 
@@ -258,6 +266,8 @@ Brainstorming 阶段至少完成：
 检查相关概念、术语、命令、参数、配置、先修关系、目录导航、示例、附件和实践项目。不能只检查直接修改文件。
 
 ### 10.4 状态判定
+
+Revision 只能在 revision-report.md 记录执行事实、验证结果和状态建议，不得正式更新周期级 issue-register.md，也不得将 ISSUE 正式标记为已解决。下一轮 Incremental Review 必须基于当前项目状态复核 Revision 证据，再更新权威台账。若验收发现缺陷、回归或证据不足，停止当前修订范围，将事实和证据写入 revision-report.md，交由下一轮 Incremental Review 复核；不得在当前 Revision 扩大修复。
 按证据更新当前批次 FR/IR：
 - 未解决：未有效处理。
 - 部分解决：仍有部分影响或范围未覆盖。
@@ -296,7 +306,7 @@ Brainstorming 阶段至少完成：
 
 所有修订文档必须放在所属全量审查批次根目录下独立的轮次子目录：
 
-`docs/reviews/<全量审查批次时间戳>/revision-<轮次时间戳>/`
+`docs/chatgpt-reviews/<全量审查批次时间戳>/<轮次时间戳>-revision/`
 
 每轮至少包含：
 - `revision-plan.md`：本轮修订计划。
@@ -307,6 +317,8 @@ Brainstorming 阶段至少完成：
 目录用于归档定位，不能作为批次身份的唯一依据。每份修订文档都必须明确记录所属全量审查批次标识、轮次时间戳、基线完整 SHA 和用户批准范围。任何引用 FR/IR 都必须同时携带批次标识。
 
 ### 12.1 修订计划内容
+
+本轮只有一个总体 revision-plan.md。总体计划定义范围、目标、子计划索引、依赖、执行顺序、总体验收和批准记录。独立任务计划放入 plan/，文件名以 plan- 开头，可分别批准并按依赖顺序执行。
 
 修订计划至少记录：
 
@@ -322,6 +334,8 @@ Brainstorming 阶段至少完成：
 - 用户批准状态。
 
 ### 12.2 修订报告内容
+
+本轮只有一个最终 revision-report.md，汇总全部子计划执行事实、文件变化、验证、偏离计划、未完成事项和 ISSUE 状态建议；该报告不是权威 ISSUE 台账。
 
 修订报告至少记录：
 
@@ -339,6 +353,10 @@ Brainstorming 阶段至少完成：
 后续修改必须保留历史版本或使用新的轮次目录，不得静默覆盖既有归档。
 
 ## 13. Git 与提交规范
+
+项目提交规范优先于 writing-plans 中的通用提交示例。计划中的 Commit 步骤只有在用户另行明确授权后才能执行；计划批准不等于 GitHub 写入或提交授权。
+
+
 
 是否创建 commit 由用户明确要求和授权决定，不得默认提交。任何 GitHub 远程写入必须事先说明具体操作、影响和目标分支并取得明确批准。
 

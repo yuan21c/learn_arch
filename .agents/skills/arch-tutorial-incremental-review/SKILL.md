@@ -17,6 +17,10 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 ## 2. 权限与前置技能
 
+必需文档规范：必须读取 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、references/incremental-review-documents.md 和 references/issue-register-and-cycle-log.md。
+
+技能调用节点：审查目标和策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文报告时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成前必须读取并遵循 .agents/skills/verification-before-completion/SKILL.md；只有用户明确批准创建 commit 后才读取 .agents/skills/chinese-commit-conventions/SKILL.md。
+
 允许读取项目、Git 历史、差异、测试/构建结果及历史审查材料；允许在对应基线归档目录中创建本轮审查工作文档。
 
 禁止修改教程正文、示例、脚本、配置、构建/CI、项目元数据及其他被审查对象；禁止自动格式化、删除、移动或重命名项目文件；禁止提交、推送、切换/重置分支或改写历史。
@@ -35,9 +39,9 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 不得仅根据目录名、文件名、修改时间或 Git 提交时间推断批次身份。目录结构只用于定位文件，不是批次身份的唯一依据。
 
-本项目的全量审查批次根目录统一为 `docs/reviews/<全量审查批次时间戳>/`。全量审查报告及基线材料位于该根目录。增量审查材料必须归档在所属批次根目录下独立的轮次子目录中：
+本项目的全量审查批次根目录统一为 `docs/chatgpt-reviews/<全量审查批次时间戳>/`。全量审查报告及基线材料位于该根目录。增量审查材料必须归档在所属批次根目录下独立的轮次子目录中：
 
-`docs/reviews/<全量审查批次时间戳>/incremental-review-<轮次时间戳>/`
+`docs/chatgpt-reviews/<全量审查批次时间戳>/<轮次时间戳>-incremental-review/`
 
 每轮目录至少包含：
 - `incremental-review.md`：本轮增量审查正式报告。
@@ -95,6 +99,8 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 ## 5. 当前批次历史材料和问题追踪
 
+必读周期文档：manifest.md、baseline.md、issue-register.md、cycle-log.md，以及相关 review-design.md、review-framework.md、coverage.md、full-review.md。必须读取上一轮 incremental-review.md、issue-status.md 和上一轮 Revision 的 revision-report.md。若尚无 Revision 轮次，检查周期目录并记录核实结果。issue-register.md 是跨轮次唯一权威台账；issue-status.md 仅为当前轮次状态快照。
+
 只追踪当前全量审查批次内的问题和相关修订记录，不混合其他全量审查批次的问题编号或状态。
 
 应读取：
@@ -132,7 +138,7 @@ FR 和 IR 均在所属全量审查批次内独立编号：
 
 不得只凭 `FR-001` 或 `IR-001` 跨批次引用问题。每条问题记录及其跨文档引用都必须能够追溯到完整批次标识。
 
-创建新 IR 时，只需检查当前批次内已有的 IR 编号，确保不重复、不重新编号。不得为了保持全项目编号唯一而扫描其他批次并延续其编号。
+创建新 IR 时，必须先在周期级 issue-register.md 检查编号并登记原始证据，确保周期内唯一且不重新编号。不得为了保持全项目编号唯一而扫描其他批次并延续其编号。
 
 若新发现与当前批次历史问题实质相同，优先更新或关联原问题并保留原编号；独立缺陷才创建新 IR。不同批次出现相同编号不代表问题相同，不得跨批次合并问题。
 
@@ -147,7 +153,7 @@ FR 和 IR 均在所属全量审查批次内独立编号：
 | 不再适用 | 项目目标、结构或技术环境变化使问题不再适用 |
 | 待验证 | 已有处理，但证据不足以确认结果 |
 
-对每个相关历史问题核实当前状态、残留、回归、影响变化和验证证据。不得根据提交信息、修改时间或修订者声明直接关闭问题。
+对每个相关历史问题核实当前状态、残留、回归、影响变化和验证证据。不得根据提交信息、修改时间或修订者声明直接关闭问题。正式状态变化必须更新 issue-register.md 当前状态并追加状态事件，再同步本轮 issue-status.md 快照。
 
 ## 6. 影响分析范围
 
@@ -201,7 +207,7 @@ Git diff 只用于发现变化，不直接决定最终审查范围。每项重�
 
 所有增量审查文档必须放在所属全量审查批次根目录下独立的轮次子目录：
 
-`docs/reviews/<全量审查批次时间戳>/incremental-review-<轮次时间戳>/`
+`docs/chatgpt-reviews/<全量审查批次时间戳>/<轮次时间戳>-incremental-review/`
 
 每轮至少包含：
 - `incremental-review.md`：本轮正式报告。

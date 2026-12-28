@@ -1,0 +1,46 @@
+---
+name: arch-tutorial-documentation-standards
+description: Use when creating, reviewing, updating, or handing off documents produced by the Arch tutorial review lifecycle.
+---
+
+# Arch Tutorial Documentation Standards
+
+## 1. Purpose and authority
+本 Skill 定义 Full Review、Incremental Review 和 Revision 产出文档的通用质量契约，统一文档身份、证据、状态语义、维护权限和交接要求。三个阶段 Skill 仍负责阶段流程、权限、触发条件和阶段决策。本 Skill 不授予修改项目实现或 GitHub 写入权限。
+
+执行三个项目审查工作流时，必须读取本文件，并按阶段读取：
+- Full Review：references/full-review-documents.md
+- Incremental Review：references/incremental-review-documents.md
+- Revision：references/revision-documents.md
+- 涉及周期 ISSUE 台账或日志时：references/issue-register-and-cycle-log.md
+
+路径均从项目根目录开始。
+
+## 2. Document Identity Contract
+每份生命周期文档必须明确记录适用字段：项目/仓库身份、Full Review 周期标识（YYYYMMDDHHmmss）、阶段和轮次标识、文档类型/目的/状态、创建更新时间、责任阶段、上游依据和精确路径、适用基线 commit SHA、当前项目快照、下游用途。目录名只用于定位，不能单独证明周期或轮次身份。
+
+## 3. Authority and Information Boundaries
+文档必须区分已验证事实、审查发现、分析/推断、建议、未决问题和决策。每项事实或发现都应有可定位证据；推断应标记假设；建议应说明收益和取舍；决策应记录决策者、日期和适用范围。报告可摘要权威记录，但摘要不能替代原始来源。不得将计划、实施声明或未验证测试写成已验证事实。
+
+## 4. Evidence and References
+- 仓库证据：精确路径和稳定标题/锚点/行号。
+- Git 证据：完整 SHA、分支/ref 和比较范围。
+- 命令/测试证据：准确命令、必要环境/版本、结果和工件位置。
+- 外部证据：权威 URL、发布方、版本/日期、访问日期和适用条件。
+- 跨文档证据：完整周期/轮次身份、相对路径和来源章节/标识。
+行号易变时同时提供标题或唯一片段。引用失效或含糊属于质量门槛失败。
+
+## 5. Status and History
+只使用所属工作流定义的状态值；区分建议、观察和正式接受状态。正式状态变化必须在权威记录中记录时间、阶段/轮次、原状态、新状态、证据和理由。不得重写历史事件。更正必须追加并保留对原记录的引用。阶段报告不得宣称拥有其他文档的权威性。
+
+## 6. Maintenance and Immutability
+每份文档必须具有明确所有者和维护策略。不可变记录定稿后不得改写；只追加日志必须保留历史；可变索引/状态文档只能由指定阶段维护；冻结的设计、框架和基线必须先有明确记录和批准才能实质变更。不得创建与既有权威来源竞争的第二份文档。
+
+## 7. Handoff Contract
+每个阶段输出必须独立可理解并可交接，至少说明周期/轮次身份、目的/状态/责任阶段、上游输入路径、基线和项目快照、事实/分析/建议/待确认边界、完整 ISSUE 标识、已执行和未执行验证、限制、待批准事项、下游用途。下游不得把未记录的决定视为已批准。
+
+## 8. Document Quality Gate
+硬性门槛：身份/职责/所有者/权威来源明确；上游输入可定位；正式结论有充分证据；状态和生命周期边界准确；必需字段完整；维护权限得到遵守；交接足够。质量属性包括清晰度、组织、术语一致性、可读性、简洁性和导航性；例外必须说明理由和影响。
+
+## 9. Completion Checklist
+交接前核实必需文档和路径、周期/轮次身份、上游来源、交叉引用、完整 ISSUE 标识、证据、状态、冻结权限、未执行工作、限制、计划偏离、未决事项和下游输入。文件已保存不等于阶段完成。

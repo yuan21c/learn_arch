@@ -40,6 +40,12 @@ description: 对 Linux 与 Arch Linux 教程执行系统性、独立的全量质
 
 ## 2. 必须遵循的前置技能与流程
 
+必需文档规范：开始前读取项目根目录 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、references/full-review-documents.md 和 references/issue-register-and-cycle-log.md。该规范属于项目流程定义，不属于历史审查周期材料。
+
+技能调用节点：项目定位和审查策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文审查文档时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成归档前读取并遵循 .agents/skills/verification-before-completion/SKILL.md；仅在用户明确批准创建 commit 后读取 .agents/skills/chinese-commit-conventions/SKILL.md。
+
+必需技能无法读取时，说明原因并暂停受其约束的步骤；条件技能仅在触发条件成立时调用。
+
 开始正式审查前，必须在当前环境发现并完整读取 `superpowers-zh` 的 `brainstorming` Skill，并实际遵循其流程。不能仅凭名称、记忆或引用声称已执行。
 
 Brainstorming 应澄清项目定位、目标读者、教学目标、审查边界、关键风险和审查策略。若有会实质影响结论的未知事项，每次只向用户提出一个最关键的问题。
@@ -204,7 +210,7 @@ FR 只描述本轮实际发现的问题。不要加入历史状态、历史关�
 
 ChatGPT 独立生成的全量审查批次统一归档到：
 
-`docs/reviews/<YYYYMMDDHHmmss>/`
+`docs/chatgpt-reviews/<YYYYMMDDHHmmss>/`
 
 其中目录名是全量审查批次标识。时间戳使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符；在批次开始时确定，并在该批次整个生命周期内保持不变。不得覆盖已存在的批次目录；若发生冲突，必须重新确定唯一时间戳。
 
@@ -215,25 +221,19 @@ docs/
 └── reviews/
     └── <全量审查批次时间戳>/
         ├── <全量审查报告及基线材料>
-        ├── revision-<轮次时间戳>/
+        ├── <轮次时间戳>-revision/
         │   ├── revision-plan.md
         │   └── revision-report.md
-        └── incremental-review-<轮次时间戳>/
+        └── <轮次时间戳>-incremental-review/
             ├── incremental-review.md
             └── issue-status.md
 ```
 
 Revision 和 Incremental Review 的轮次时间戳也统一使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符。每一轮使用独立子目录；同一轮的相关文档放在该轮目录中。子目录内文件名不再添加时间戳。目录名用于轮次归档和定位，不能替代文档中明确记录的批次标识。
 
-至少保存以下全量审查材料，文件名沿用项目已有命名约定：
-- 审查 manifest：项目、批次标识、审查时间、分支、HEAD、工作区、范围、工具和限制。
-- 项目概览：项目结构、知识地图、依赖和实践映射。
-- 审查设计：brainstorming 结果、审查策略和待确认事项。
-- 审查框架及覆盖矩阵。
-- 正式全量审查报告。
-- 基线记录：有效基线的完整 commit SHA、分支、提交时间、工作区状态、覆盖范围、FR 索引、审查限制和有效性理由。
+必须创建八份核心文档，结构遵循 references/full-review-documents.md：manifest.md、review-design.md、review-framework.md、baseline.md、coverage.md、issue-register.md、cycle-log.md、full-review.md。项目概览并入 review-design.md；验证证据归入对应报告、ISSUE 记录或周期日志，不另建平行核心文档。
 
-每份全量审查材料必须明确记录所属全量审查批次标识。基线记录必须包括：
+每份核心文档必须明确记录所属全量审查批次标识，并遵循维护权限矩阵。基线记录必须包括：
 - 批次标识和报告路径。
 - 完整 commit SHA、分支和提交时间。
 - 工作区状态。
