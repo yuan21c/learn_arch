@@ -220,9 +220,18 @@ ChatGPT 独立生成的全量审查批次统一归档到：
 docs/
 └── chatgpt-reviews/
     └── <全量审查批次时间戳>/
-        ├── <全量审查报告及基线材料>
+        ├── manifest.md
+        ├── review-design.md
+        ├── review-framework.md
+        ├── baseline.md
+        ├── coverage.md
+        ├── issue-register.md
+        ├── cycle-log.md
+        ├── full-review.md
         ├── <轮次时间戳>-revision/
         │   ├── revision-plan.md
+        │   ├── plan/
+        │   │   └── plan-<task-name>.md
         │   └── revision-report.md
         └── <轮次时间戳>-incremental-review/
             ├── incremental-review.md
