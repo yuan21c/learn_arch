@@ -75,24 +75,31 @@ Gemini CLI 用户通过 GEMINI.md 自动获得 `references/gemini-tools.md` 的�
 > 用于说明本 fork 原创的 chinese-* 系列 skill 何时使用。其余各节均为逐节翻译。
 
 这 4 个 chinese-* 是**参考资料，不是工作流** —— 话术模板、排版约定、平台配置差异。
-它们**只在用户显式调用时才加载**，不要根据上下文自动触发：上下文里多一份排版参考
-不会让你写得更好，只会挤掉真正需要的内容。
+**默认仅在用户显式调用时加载**，不得仅凭任务主题、使用语言、文件类型或一般上下文自动触发。
 
-| 用户显式说 | 加载技能 | 里面是什么 |
+除用户显式调用外，只有同时满足以下条件时，项目流程才可触发对应 Skill：
+- 当前仓库的项目级指令或项目 Skill **明确点名该 Skill**，而非笼统要求遵循中文规范；
+- 指令明确规定了调用节点或前置条件，且当前任务已到达该节点、满足该条件；
+- 调用范围仅限被明确指定的 Skill，不得据此连带加载其他 `chinese-*` Skill。
+
+项目流程触发是对具体项目指令的执行，不构成按上下文自动推断。若项目指令没有明确点名 Skill，
+或其规定的条件尚未满足，则不因任务看起来相关而加载。用户直接指令仍按「用户指令」优先级处理。
+
+| 触发方式 | 加载技能 | 里面是什么 |
 |------|---------|---------|
-| `/chinese-code-review` | **chinese-code-review** | 中文 review 话术模板、分级标注、国内团队常见反模式应对 |
-| `/chinese-git-workflow` | **chinese-git-workflow** | Gitee / Coding.net / 极狐 GitLab / CNB 的 SSH、凭据、CI 接入差异 |
-| `/chinese-documentation` | **chinese-documentation** | 中英文空格、全半角标点、术语保留、中文文案排版指北约定 |
-| `/chinese-commit-conventions` | **chinese-commit-conventions** | Conventional Commits 中文适配、commitlint / husky 中文模板 |
+| 用户显式调用 `/chinese-code-review`，或项目 Skill 明确指定审查节点 | **chinese-code-review** | 中文 review 话术模板、分级标注、国内团队常见反模式应对 |
+| 用户显式调用 `/chinese-git-workflow` | **chinese-git-workflow** | Gitee / Coding.net / 极狐 GitLab / CNB 的 SSH、凭据、CI 接入差异 |
+| 用户显式调用 `/chinese-documentation`，或项目 Skill 明确指定中文文档编写节点 | **chinese-documentation** | 中英文空格、全半角标点、术语保留、中文文案排版指北约定 |
+| 用户显式调用 `/chinese-commit-conventions`，或项目 Skill/已批准工作流明确要求编写提交信息且对应 Commit 已获用户授权 | **chinese-commit-conventions** | Conventional Commits 中文适配、commitlint / husky 中文模板 |
 
-用户没点名就不要主动拉进来。反过来，用户点名了就照它执行，不要因为"看起来只是格式问题"
-而跳过。
+项目流程要求读取某个 Skill 时，应在该流程规定的节点读取；读取提交规范本身不构成 Commit 授权。
+用户显式调用时也应照其要求执行，不要因为「看起来只是格式问题」而跳过。
 
 它们与翻译技能**叠加使用**，不互斥：用户要求做中文 review 时，是
 requesting-code-review（流程）**加上** chinese-code-review（风格），不是二选一。
 
-> 这个「只在显式调用时加载」是刻意决定，不是漏写（见 commit `392ff75`）。改动它需要
-> eval 证据 —— 参见 PR #123 与本仓 CLAUDE.md「Skill 改动需要 eval」。
+> 默认显式调用规则是刻意设计，不应被泛化为上下文自动触发。任何调整都必须提供针对
+> 误触发与漏触发场景的 eval 证据；本节的项目流程例外仅限明确点名的 Skill 与调用节点。
 
 ## 用户指令
 
