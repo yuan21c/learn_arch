@@ -26,7 +26,7 @@ revision-plan.md 是唯一总体计划，定义范围、目标、依赖、子计
 按相关性读取本周期历史 `revision-plan.md`、`plan/plan-*.md` 和 `revision-report.md`。若本周期尚无历史 Revision，必须检查周期目录并记录不存在历史 Revision 轮次的核实结果；不得虚构上一轮计划、子计划或报告，也不得把其他 Full Review 周期的 Revision 记录当作本周期历史。若当前阶段必需材料缺失、周期身份冲突或 ISSUE 状态与证据不一致，不得直接制定计划。
 
 ## 3. revision-plan.md 必需结构
-记录 cycle ID、round ID、状态、创建时间、上游增量审查报告及 issue-status.md、固定基线 SHA、周期级 issue-register.md 当前状态、本轮 ISSUE/证据/优先级、当前项目状态、范围/排除项/风险、子计划清单/职责/文件影响/依赖/批准边界、执行顺序、验证策略、验收标准、停止条件和批准记录。
+记录 cycle ID、round ID、状态、创建时间、上游依据、固定基线 SHA、周期级 issue-register.md 当前状态、本轮 ISSUE/证据/优先级、当前项目状态、范围/排除项/风险、子计划清单/职责/文件影响/依赖/批准边界、执行顺序、验证策略、验收标准、停止条件和批准记录。上游依据按实际周期阶段填写：首次 Revision 必须引用 Full Review 正式报告、待修订 FR 原始记录、有效 baseline 和初始 issue-register.md；若本周期已有已完成 Incremental Review，则 additionally 引用最近一次已完成的增量审查报告、issue-status.md 及相关 IR 原始记录。不得将不存在的增量审查材料列为必需输入。
 
 总体计划与子计划必须符合项目根目录 .agents/skills/writing-plans/SKILL.md 的计划结构、步骤粒度和自检要求。项目归档路径和子计划目录优先于 writing-plans 的通用默认路径。
 
