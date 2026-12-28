@@ -12,7 +12,9 @@
 ## 2. 必读输入
 每轮必须读取周期根目录的 manifest.md、baseline.md、issue-register.md、cycle-log.md；以及相关 review-design.md、review-framework.md、coverage.md、full-review.md。
 
-必须读取上一轮 incremental-review.md、issue-status.md 和上一轮 Revision 的 revision-report.md。若尚无 Revision 轮次，检查周期目录并记录不存在的核实结果。对本轮问题相关的历史修订计划、子计划和其他 revision-report.md 按相关性读取。
+若本周期已有已完成的 Incremental Review，必须读取最近一次已完成轮次的 incremental-review.md 和 issue-status.md。若尚无已完成的 Incremental Review，必须检查周期目录并记录不存在历史 IR 轮次的核实结果；首次 IR 不得虚构上一轮报告或状态快照，其输入改为本周期八份 Full Review 核心文档、有效 baseline.md 和初始 issue-register.md。
+
+若本周期已有 Revision 轮次，必须读取最近一轮 Revision 的 revision-report.md；若尚无 Revision 轮次，检查周期目录并记录不存在的核实结果，不得伪造历史 Revision。对本轮问题相关的历史修订计划、子计划和其他 revision-report.md 按相关性读取。
 
 历史报告是证据来源，不是当前状态的权威替代品；必须依据当前项目证据重新复核。
 

@@ -27,6 +27,8 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 开始正式审查前，必须在当前环境发现并完整读取 `superpowers-zh` 的 `brainstorming` Skill，并实际遵循其流程，澄清目标、审查边界、变化风险和分析策略。无法发现、读取或调用时，说明具体原因并暂停正式审查，不得伪造执行记录。
 
+调用前先调查当前仓库、所属周期文档、固定基线和累计变化，复用已有事实与已确认决策，不重复询问已有答案。Brainstorming 应聚焦累计变化的性质、风险、可能的间接影响、问题复核范围和审查策略；存在多种实质不同的审查路径时，说明取舍并提出推荐，确认本轮审查范围与策略后再执行。
+
 项目级指令和用户明确约束优先。任何 GitHub 远程写入必须先向用户说明文件、操作、影响和目标分支，并获得明确批准；审查本身不包含远程写入授权。
 
 ## 3. 定位所属全量审查批次及有效基线
@@ -99,7 +101,9 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 ## 5. 当前批次历史材料和问题追踪
 
-必读周期文档：manifest.md、baseline.md、issue-register.md、cycle-log.md，以及相关 review-design.md、review-framework.md、coverage.md、full-review.md。必须读取上一轮 incremental-review.md、issue-status.md 和上一轮 Revision 的 revision-report.md。若尚无 Revision 轮次，检查周期目录并记录核实结果。issue-register.md 是跨轮次唯一权威台账；issue-status.md 仅为当前轮次状态快照。
+必读周期文档：manifest.md、baseline.md、issue-register.md、cycle-log.md，以及相关 review-design.md、review-framework.md、coverage.md、full-review.md。若本周期已有已完成的 Incremental Review，必须读取最近一次已完成轮次的 incremental-review.md 和 issue-status.md；若尚无已完成的 Incremental Review，必须检查周期目录，记录不存在历史 IR 轮次的核实结果，不得虚构上一轮报告或状态快照，并以本周期八份 Full Review 核心文档、有效 baseline 和初始 issue-register.md 作为首次 IR 的审查输入。
+
+若本周期已有 Revision 轮次，必须读取最近一轮 Revision 的 revision-report.md；若尚无 Revision 轮次，检查周期目录并记录不存在的核实结果，不得虚构历史 Revision。issue-register.md 是跨轮次唯一权威台账；issue-status.md 仅为当前轮次状态快照。
 
 只追踪当前全量审查批次内的问题和相关修订记录，不混合其他全量审查批次的问题编号或状态。
 
