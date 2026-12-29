@@ -1,32 +1,37 @@
 # 第 27 章 DNS 与域名解析
 
-第 24 章把「域名变地址」讲成了一条链：`nsswitch.conf` → `/etc/hosts` → `resolv.conf` 里的 DNS。但链上的每个角色各干什么、缓存在哪一层、TTL 为什么会让「改了记录却不生效」，都需要单独拆开。本章讲**解析的角色分工**（stub、递归、权威）、本机解析器的三种组织方式（NetworkManager、systemd-resolved、本地 dnsmasq/unbound），以及加密传输与分流（split DNS）的边界。
+第 24 章把「域名变地址」讲成了一条链：`nsswitch.conf` → `/etc/hosts` → `resolv.conf` 里的 DNS。但链上的每个角色各干什么、缓存在哪一层、TTL 为什么会让「改了记录却不生效」，都需要单独拆开。本章讲**解析的角色分工**（stub、转发/缓存、完整递归、权威）、本机解析器的三种组织方式（NetworkManager、systemd-resolved、本地 dnsmasq/Unbound），以及加密传输与分流（split DNS）的边界。
 
-> 本章目标：能区分 stub resolver、递归解析器与权威服务器，并说出一次递归查询经过哪几步；理解 TTL 与负缓存为什么会造成「改了不生效」；会判断本机当前用的是哪套解析器（`resolv.conf`、`resolvectl`、`:53` 监听）；会用 `dig +trace` 观察递归、用 `+norecurse` 看权威应答；能配置 systemd-resolved 的 DoT 与按域分流；知道 dnsmasq/unbound 适合替代哪一层、不适合替代哪一层。
+> 本章目标：能区分 stub resolver、转发/缓存解析器、完整递归解析器与权威服务器，并说出完整递归查询的基本过程；理解 TTL 与负缓存为什么会造成「改了不生效」；会判断本机当前用的是哪套解析器（`resolv.conf`、`resolvectl`、`:53` 监听）；会用 `dig +trace` 观察客户端执行的迭代查询、用 `+norecurse` 观察服务器在不递归请求下的应答；能配置 systemd-resolved 的 DoT 与按域分流；知道 dnsmasq/unbound 适合替代哪一层、不适合替代哪一层。
 > 对应 Wiki：[Domain name resolution](https://wiki.archlinux.org/title/Domain_name_resolution)、[Systemd-resolved](https://wiki.archlinux.org/title/Systemd-resolved)、[Dnsmasq](https://wiki.archlinux.org/title/Dnsmasq)、[Unbound](https://wiki.archlinux.org/title/Unbound)
 
-## 原理：三个角色，不是一台服务器
+## 原理：四类职责，可能由多个组件协作
 
-「DNS 服务器」是一个过度简化的说法。一次解析至少涉及三种角色：
+「DNS 服务器」是一个过度简化的说法。理解解析链路时，需要区分四类职责。它们描述的是逻辑角色，不代表每台机器或每个软件只能承担一种职责：
 
-| 角色 | 在哪 | 职责 | 典型实现 |
-| ------------ | ---------------------- | ---------------------------------------- | ------------------------- |
-| stub resolver | 你的机器 | 把程序的名字查询转给某个递归解析器 | libc、systemd-resolved stub |
-| 递归解析器 | 本机或上游 | 从根开始逐级问，缓存结果 | systemd-resolved、dnsmasq、unbound、运营商 DNS |
-| 权威服务器 | 域名拥有者 | 只回答自己 zone 内的记录 | BIND、NSD、Knot、云厂商 DNS |
+| 角色 | 典型位置 | 职责 | 典型实现或示例 |
+| --- | --- | --- | --- |
+| Stub resolver（存根解析器） | 应用所在机器 | 接收应用的名称查询，并交给配置的 DNS 服务；通常不自行执行完整迭代查询 | libc resolver；systemd-resolved 的本机 stub 接口 |
+| Forwarding/caching resolver（转发/缓存解析器） | 本机或网络节点 | 缓存查询结果；缓存未命中时把查询转发给配置的上游 DNS 服务 | dnsmasq；systemd-resolved 的上游转发路径 |
+| Full recursive resolver（完整递归解析器） | 本机或网络中的 DNS 服务 | 代表客户端完成递归解析；在缓存未命中且采用迭代查询时，从根区开始逐级查询并缓存结果 | 采用递归解析配置的 Unbound |
+| Authoritative DNS server（权威 DNS 服务器） | 负责某个 DNS zone 的服务器 | 对自己负责的 zone 提供权威数据，不替客户端完成一般递归解析 | BIND、NSD、Knot、云厂商 DNS |
 
-程序（浏览器、`curl`、`ssh`）调用的是 **stub**，它自己不做递归。stub 只把查询发给 `/etc/resolv.conf` 里列出的某个递归解析器；真正「从根服务器一路问下来」的是递归解析器。这个分工解释了一个常见误解：**改 `/etc/resolv.conf` 不会让本机变成 DNS 服务器**，它只是换了一个「帮我查的人」。
+程序（浏览器、`curl`、`ssh`）通常通过系统提供的 stub resolver 发起名称查询。stub 将查询交给配置的 DNS 服务；该服务可能是本机的缓存/转发解析器，也可能是网络中的上游解析服务。**stub 不等于完整递归解析器，转发查询也不等于自己执行了完整递归。**
 
-一次冷缓存查询的路径：
+转发/缓存解析器可以把未命中的查询交给上游递归服务。完整递归解析器则可以代表客户端完成递归解析；在采用迭代查询且缓存未命中时，它会从根区开始，依据 referral 逐级查询。权威服务器只对自己负责的 zone 提供权威数据。实际产品可能组合多种职责，必须结合其接口和运行配置判断，不能只凭软件名称推断行为。
+
+一次由完整递归解析器执行、且缓存未命中的迭代查询路径：
 
 ```text
-stub → 递归解析器（缓存未命中）
-        → 根服务器：example.com 的 TLD 在哪？
-        → .com 权威：example.com 的 NS 在哪？
-        → example.com 权威：www 的 A 记录是什么？
-      ← 逐级返回并缓存（受 TTL 约束）
-stub ← 最终 IP
+应用 → 本机 stub → 完整递归解析器
+                       → 根服务器：example.com 的 TLD 在哪？
+                       → .com 权威：example.com 的 NS 在哪？
+                       → example.com 权威：www 的 A 记录是什么？
+                     ← 逐级返回并缓存（受 TTL 约束）
+应用 ← 本机 stub ← 最终 IP
 ```
+
+如果 stub 指向的是转发/缓存解析器，链路中还会多出该解析器到上游服务的一跳；上游服务内部如何完成递归，取决于上游的实现和配置。
 
 ### TTL 与负缓存：为什么「改了不生效」
 
@@ -56,7 +61,7 @@ grep '^hosts' /etc/nsswitch.conf # 程序按什么顺序查名字
 
 ### 2. 观察递归与权威
 
-`dig` 默认走系统配置的递归解析器；加 `+trace` 则**绕过它**，自己从根开始逐级问：
+`dig` 默认向系统配置的 DNS 服务查询；加 `+trace` 则由 `dig` 自己执行迭代查询，通常从根服务器开始逐级跟随 referral。它不是让系统配置的递归解析器展示内部过程：
 
 ```bash
 dig +trace archlinux.org # 预期：依次出现根、.org、archlinux.org 的 NS 与最终 A
@@ -64,11 +69,11 @@ dig +norecurse @<权威服务器> archlinux.org A # 直接问权威，看 AA 标
 dig @1.1.1.1 archlinux.org A # 指定递归解析器，用于对比本地结果
 ```
 
-`+trace` 的输出是一串 referral（NS 记录），最后才是答案；它是理解「递归到底做了什么」的最直观材料。`+norecurse` 要求对方不递归，只有权威服务器才会给出带 `AA`（authoritative answer）标志的答案，递归解析器通常返回空答案或 referral。
+`+trace` 的输出通常包含一串 referral（NS 记录），最后才是答案；它展示的是客户端工具执行的迭代查询过程。`+norecurse` 设置 DNS 请求中的 RD（Recursion Desired）标志为 0，要求被查询服务器不要替客户端递归。它并不意味着只有权威服务器才能应答：递归解析器也可能返回已有缓存中的数据；只有权威服务器对其负责的 zone 给出的权威应答才带有 AA（Authoritative Answer）标志。若服务器没有可用的缓存或权威数据，则可能返回 referral、拒绝或其他响应，具体取决于服务器配置。
 
 ### 3. systemd-resolved：stub、缓存与 DoT
 
-resolved 在本机同时扮演 stub（127.0.0.53）与递归/缓存（转发到上游）。常用命令：
+systemd-resolved 在本机提供 stub 接口（常见地址为 127.0.0.53），并提供缓存、DNSSEC 验证及按域路由等解析策略；它通常把查询转发给配置的上游 DNS 服务。这里的上游转发不表示 resolved 自己从根开始执行完整迭代递归。常用命令：
 
 ```bash
 resolvectl query archlinux.org # 走 resolved，输出会注明 Data from: cache 或 network
@@ -92,7 +97,7 @@ DNSSEC=yes
 
 ### 4. 本地缓存与分流：dnsmasq 的最小实验
 
-需要本地缓存、DNS 过滤或「某个域名走指定上游」时，可以在本机跑一个递归/转发解析器。下面用 dnsmasq 在 **5353** 端口做一个不干扰系统 53 的实验：
+需要本地缓存、DNS 过滤或「某个域名走指定上游」时，可以在本机运行转发/缓存解析器。下面用 dnsmasq 在 **5353** 端口做一个不干扰系统 53 的实验：
 
 ```bash
 sudo pacman -S dnsmasq
@@ -104,16 +109,18 @@ bind-interfaces
 no-resolv
 server=1.1.1.1
 cache-size=1000
-address=/lab.local/192.0.2.10
+address=/lab.test/192.0.2.10
 EOF
 sudo dnsmasq --test --conf-file=/tmp/lab27/dnsmasq.conf # 预期：syntax check OK
 sudo dnsmasq --conf-file=/tmp/lab27/dnsmasq.conf --pid-file=/tmp/lab27/dnsmasq.pid
-dig @127.0.0.1 -p 5353 lab.local A # 预期：ANSWER 为 192.0.2.10（本地 address 规则）
+dig @127.0.0.1 -p 5353 lab.test A # 预期：ANSWER 为 192.0.2.10（本地 address 规则）
 dig @127.0.0.1 -p 5353 archlinux.org A # 预期：经 server=1.1.1.1 转发得到答案
 sudo kill "$(sudo cat /tmp/lab27/dnsmasq.pid)"
 ```
 
-`address=/lab.local/192.0.2.10` 是本地覆盖（任何 `*.lab.local` 都返回这个地址），`no-resolv` 阻止它读系统 `resolv.conf`，`server=` 指定上游。这个实验同时演示了本地解析器的两个用途：**本地名字覆盖**与**统一上游**。unbound 的定位类似，但它是完整递归解析器（自己从根走），配置与资源占用更大；dnsmasq 更轻，适合做转发+缓存。
+`address=/lab.test/192.0.2.10` 是本地覆盖（匹配 `lab.test` 及其子域的查询并返回这个地址），`no-resolv` 阻止 dnsmasq 读取系统 `resolv.conf`，`server=` 指定上游。`.local` 具有 mDNS（Multicast DNS）特殊用途，不适合作为普通单播 DNS 实验名称；`.test` 是 RFC 6761 保留的测试用途顶级域，适合本地实验使用。本实验由 dnsmasq 的本地 `address=` 规则直接提供答案，不依赖公共 DNS 中存在该记录。相关语义见 [RFC 6762](https://www.rfc-editor.org/rfc/rfc6762) 与 [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761)。
+
+这个实验同时演示了本地解析器的两个用途：**本地名字覆盖**与**统一上游转发**。dnsmasq 在这里承担转发/缓存职责，并不从根开始执行完整迭代查询。Unbound 常用于完整递归解析，也可按配置承担其他 DNS 服务职责；不要仅凭软件名称推断实际运行模式。
 
 ### 5. split DNS：按域名选上游
 
@@ -156,7 +163,7 @@ resolvectl status # 确认 DNS Domain 与对应服务器
 ## 取舍边界
 
 - **NetworkManager 管理 vs systemd-resolved**：NM 直接写 `resolv.conf` 简单、依赖少，但没有本地缓存与统一策略；resolved 提供 stub、缓存、DoT、分流，代价是多一个守护进程与一套 `resolvectl` 语义。桌面/笔记本常用 resolved，服务器常直接交给 NM 或静态配置。
-- **dnsmasq vs unbound**：dnsmasq 轻量、转发+缓存+本地覆盖，适合家用/小网络；unbound 是完整递归解析器，能独立从根解析、支持 DNSSEC 验证，适合不想依赖上游的场合，代价是配置与资源更高。
+- **dnsmasq vs Unbound**：dnsmasq 轻量，适合转发、缓存和本地覆盖；Unbound 常用于完整递归解析，并可执行 DNSSEC 验证。两者的实际行为仍取决于配置。
 - **递归解析器自建 vs 用上游**：自建递归能减少对运营商的依赖、统一缓存与策略，但要把「递归放大攻击」「DNSSEC 验证」「上游根列表维护」算进成本；多数场景用可信上游更省事。
 - **DoT vs DoH**：DoT 是系统级、端口固定、易被网络策略识别；DoH 混在 443 里更难被阻断，但把信任交给浏览器/客户端，且排障更隐蔽。系统级加密优先 DoT，浏览器隐私需求用 DoH。
 - **TTL 长 vs 短**：长 TTL 减少查询、加快解析，但改记录后生效慢；短 TTL 灵活，代价是更多查询与更高负载。切换服务商/迁移前先调短 TTL，是变更管理的一部分。
@@ -164,31 +171,31 @@ resolvectl status # 确认 DNS Domain 与对应服务器
 
 ## 小结
 
-- 三个角色：stub（本机）、递归解析器（缓存与逐级查询）、权威（只答自己 zone）；改 `resolv.conf` 只是换递归解析器。
+- 四类职责：stub 接收本机应用查询；转发/缓存解析器把未命中查询交给上游；完整递归解析器代表客户端完成递归；权威服务器回答自己负责的 zone。改 `resolv.conf` 是改变系统查询所使用的 DNS 服务，不会让本机自动成为 DNS 服务器。
 - 一次冷查询从根走到权威，逐级返回并按 TTL 缓存；负结果也会缓存。
 - 先认清本机：`readlink -f /etc/resolv.conf`、`resolvectl status`、`ss -lunp | grep :53`、`nsswitch.conf` 的 `hosts` 行。
-- `dig +trace` 看递归，`+norecurse` 看权威，`@server` 做对比；`dig` 与 `getent` 走的不是同一条链。
-- resolved 提供 stub（127.0.0.53）、缓存、DoT 与 split DNS；`/etc/resolv.conf` 指向哪个文件决定程序是否经过它。
-- 本地 dnsmasq 适合做转发、缓存与本地覆盖；unbound 适合完整递归。两者都不要和系统 stub 抢 53。
+- `dig +trace` 观察客户端执行的迭代查询；`+norecurse` 设置 RD=0，观察服务器不代为递归时的应答，结合 AA 标志判断权威应答；`@server` 用于指定查询对象。`dig` 与 `getent` 走的不是同一条链。
+- systemd-resolved 提供本机 stub（常见地址为 127.0.0.53）、缓存、DNSSEC 验证、DoT 与 split DNS，并按配置把查询转发给上游；`/etc/resolv.conf` 指向哪个文件会影响程序是否经过其 stub 接口。
+- 本地 dnsmasq 适合做转发、缓存与本地覆盖；Unbound 常用于完整递归解析。实际职责取决于配置，部署时应避免监听端点冲突。
 - 改记录前先调小 TTL，排查时先分清「权威没改」「上游缓存」「本地缓存」「nsswitch/hosts」四层。
 
 ## 练习
 
 1. 现状盘点（只读）：运行 `readlink -f /etc/resolv.conf`、`cat /etc/resolv.conf`、`resolvectl status`、`ss -lunp | grep ':53 '`，判断本机是「NM 直连上游」还是「resolved stub + 缓存」，并说明依据（预期：能看到 `Generated by NetworkManager` 或 `127.0.0.53` 之一）。
-2. 递归观察（需联网，安装 `bind` 提供 `dig`）：对同一域名分别跑 `dig +short`、`dig +trace`、`dig +norecurse @<权威>`，标出哪一步是递归、哪一步带 `AA` 标志。
+2. 递归观察（需联网，安装 `bind` 提供 `dig`）：对同一域名分别运行 `dig +short`、`dig +trace`、`dig +norecurse @<权威>`：说明 `+trace` 中由客户端工具执行的迭代查询过程，解释 `+norecurse` 如何设置 RD=0，并从响应中的 AA 标志判断是否为该服务器对其负责 zone 给出的权威应答。
 3. 缓存与 TTL：连续两次 `resolvectl query archlinux.org`，记录 `Data from:` 的变化；再 `resolvectl flush-caches` 后查一次，说明缓存层在哪。
-4. 本地解析器（换到 5353 端口，不干扰系统 DNS）：按正文用 dnsmasq 在 5353 端口提供 `lab.local → 192.0.2.10`，用 `dig -p 5353` 验证本地覆盖与转发两条路径，然后结束进程。
+4. 本地解析器（换到 5353 端口，不干扰系统 DNS）：按正文用 dnsmasq 在 5353 端口提供 `lab.test → 192.0.2.10`，用 `dig -p 5353` 验证本地覆盖与转发两条路径，然后结束进程。
 5. split DNS 设计题：给「公司域名 `corp.example.com` 走 192.0.2.53，其余走 1.1.1.1」写出 `resolvectl dns` 与 `resolvectl domain` 两条命令，并说明 `resolvectl status` 里该看哪两行确认生效。
 6. 故障判断：给出四个现象——(a) 改了 A 记录，本地仍返回旧 IP；(b) `dig` 正常但 `curl` 报无法解析；(c) 开启 DoT 后完全不能解析；(d) 连上 VPN 后公共网站打不开。分别写出第一层该查什么。
 
 ## 自检
 
-- [ ] 能区分 stub、递归解析器、权威服务器，并说出一次递归的逐级路径
+- [ ] 能区分 stub、转发/缓存解析器、完整递归解析器和权威服务器，并说明完整递归解析器在缓存未命中时的迭代查询路径
 - [ ] 能解释 TTL 与负缓存，以及「改了记录不生效」的四种可能层
 - [ ] 会用 `readlink`、`resolvectl status`、`ss`、`nsswitch.conf` 判断本机解析器组合
-- [ ] 会用 `dig +trace` 与 `+norecurse` 观察递归与权威
+- [ ] 会用 `dig +trace` 观察客户端迭代查询，并用 `+norecurse`、RD 与 AA 标志分析服务器应答
 - [ ] 能配置 resolved 的 DoT 与 split DNS，并知道 `/etc/resolv.conf` 指向哪份文件的区别
-- [ ] 能说出 dnsmasq 与 unbound 的定位差异，以及为什么不能让两个解析器抢 53
+- [ ] 能说明 dnsmasq 的转发/缓存职责与 Unbound 常见的完整递归用途，并根据监听地址和端口避免服务冲突
 - [ ] 知道 `dig` 与 `getent` 结果不一致时该查 nsswitch 与 hosts
 
 ## 参考
