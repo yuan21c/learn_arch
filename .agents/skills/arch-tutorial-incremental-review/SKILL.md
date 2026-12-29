@@ -23,7 +23,7 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 允许读取项目、Git 历史、差异、测试/构建结果及当前全量审查批次的历史审查材料；允许在所属批次归档范围内创建和维护本轮审查工作文档。
 
-**写入白名单仅限当前有效全量审查批次目录**：`docs/chatgpt-reviews/<所属全量审查批次标识>/`。允许新增或修改当前 IR 轮次目录中的 `incremental-review.md`、`issue-status.md`；按职责更新批次根目录的 `manifest.md`、`issue-register.md` 和 `cycle-log.md`。对 `manifest.md` 仅可更新本阶段负责的周期状态、IR 轮次索引、文档索引及最近更新时间，不得更改周期身份、Full Review 初始记录、Revision 索引或重写历史轮次。对 `issue-register.md` 仅可维护正式 ISSUE 状态及其状态事件；对 `cycle-log.md` 仅可追加本轮事件。除此之外，不得修改该批次内其他历史文档；不得修改 `docs/` 下其他批次或其他无关文档，也不得修改 `.agents/`、教程正文或其他项目文件。
+**写入白名单仅限当前有效全量审查批次目录**：`docs/chatgpt-reviews/<所属全量审查批次标识>/`。允许新增或修改当前 IR 轮次目录中的 `incremental-review.md`、`issue-status.md`；按职责更新批次根目录的 `manifest.md`、`issue-register.md` 和 `cycle-log.md`。对 `manifest.md` 仅可更新本阶段负责的周期状态、IR 轮次索引、文档索引、最近事件摘要及最近更新时间；最近事件摘要必须对应本阶段追加到 `cycle-log.md` 的最新事件。不得更改周期身份、Full Review 初始记录、Revision 索引或重写历史轮次。对 `issue-register.md` 仅可维护正式 ISSUE 状态及其状态事件；对 `cycle-log.md` 仅可追加本轮事件。除此之外，不得修改该批次内其他历史文档；不得修改 `docs/` 下其他批次或其他无关文档，也不得修改 `.agents/`、教程正文或其他项目文件。
 
 禁止修改教程正文、示例、脚本、配置、构建/CI、项目元数据及其他被审查对象；禁止自动格式化、删除、移动或重命名项目文件；禁止推送、切换/重置分支或改写 Git 历史。
 

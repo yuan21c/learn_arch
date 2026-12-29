@@ -9,10 +9,10 @@
 
 | 文档 | 创建者 | 后续维护者 | 冻结/维护约束 |
 | --- | --- | --- | --- |
-| manifest.md | Full Review | Full Review、Incremental Review、Revision | 周期身份不可改变；Full Review 建立初始周期/基线信息和 Full Review 文档索引；Incremental Review 仅更新周期状态、IR 轮次索引、对应文档索引和最近更新时间；Revision 仅更新 Revision 轮次索引、对应文档索引和最近更新时间。各阶段不得改写其他阶段负责的字段或历史轮次 |
-| review-design.md | Full Review | 原则上无 | 原则冻结；重大调整须记录变更、影响和明确批准 |
-| review-framework.md | Full Review | 原则上无 | 评价标准原则冻结；变更须记录旧新标准、影响和明确批准 |
-| baseline.md | Full Review | 无 | 固定不可覆盖；新周期创建新文件 |
+| manifest.md | Full Review | Full Review、Incremental Review、Revision | 周期身份不可改变；Full Review 建立初始周期/基线信息和 Full Review 文档索引；Incremental Review 更新周期状态、IR 轮次索引、对应文档索引、最近事件摘要和最近更新时间；Revision 更新 Revision 轮次索引、对应文档索引、最近事件摘要和最近更新时间。各阶段不得改写其他阶段负责的字段或历史轮次 |
+| review-design.md | Full Review | 无 | 由 Full Review 创建并确定；所属周期内后续阶段只读 |
+| review-framework.md | Full Review | 无 | 由 Full Review 创建并确定；所属周期内后续阶段只读 |
+| baseline.md | Full Review | 无 | 由 Full Review 建立固定基线；所属周期内后续阶段只读 |
 | coverage.md | Full Review | 无 | 固定本轮 Full Review 覆盖事实 |
 | issue-register.md | Full Review | Full Review、Incremental Review | 唯一权威 ISSUE 台账；Revision 不得维护正式状态 |
 | cycle-log.md | Full Review | Full Review、Incremental Review、Revision | 只追加周期事件摘要，不得改写历史 |
@@ -47,12 +47,12 @@ manifest 是周期导航入口，不是 ISSUE 状态权威来源。三阶段更�
 ## 4. review-design.md 字段
 记录项目定位、目标读者、教学目标、必要项目背景、审查目标、对象、纳入/排除范围及理由、方法、取证策略、风险、优先顺序、技术环境/版本边界、已确认决策、假设、未知事项和待确认问题。
 
-原则冻结。重大调整必须记录原值、新值、理由、影响、批准人、批准时间和生效范围；不得静默改写原始设计。
+由 Full Review 阶段创建并确定；所属周期内后续阶段只读。
 
 ## 5. review-framework.md 字段
 定义审查维度/子维度、评价标准、判定规则、证据要求、审查对象与维度映射、问题分类、优先级语义、覆盖充分性和不可判定处理方式。
 
-评价标准原则冻结。变更必须记录旧标准、新标准、理由、影响、批准和生效时间；不得追溯性地用新标准伪装原始审查标准。
+由 Full Review 阶段创建并确定；所属周期内后续阶段只读。
 
 ## 6. baseline.md 字段
 记录 cycle ID、full-review.md 路径、完整 commit SHA、分支、提交时间、工作区/暂存区/未跟踪状态、实际覆盖范围、排除项、建立条件、限制和有效性结论。
@@ -84,17 +84,6 @@ coverage 固定记录本轮 Full Review 的覆盖事实。后续阶段可以引�
 
 Full Review 完成前核实八份文档齐备、FR 已登记、coverage 与报告一致、基线结论准确、manifest 索引完整、cycle-log 已记录本轮事件、所有限制和待批准事项已交接。不得用文档已创建替代审查完成标准。
 
-## 11. 冻结文档变更治理
+## 11. 冻结文档
 
-`review-design.md`、`review-framework.md` 和 `baseline.md` 的冻结约束适用于整个周期。后续阶段不得直接修改这些文件，也不得以普通修订、状态更新或索引维护为由绕过冻结。
-
-确需调整时，按以下流程处理：
-
-1. 提出方先向所属周期 `cycle-log.md` 追加冻结文档变更提议事件，描述目标文件、原值/精确位置、拟议新值或差异、原因、证据、影响范围、替代方案及不变更风险；不得先改冻结文件。
-2. Full Review 责任方负责判断变更是否实质影响审查目标、范围、评价标准、结论可比性或基线可复现性，并记录判断依据。
-3. 实质变更必须取得用户对具体内容、影响和生效范围的明确批准。记录批准者、日期、适用周期和批准范围。
-4. `cycle-log.md` 必须分别追加提议事件和后续裁定事件；裁定事件引用提议事件，并记录是否批准、变更前后内容、理由、批准者、日期、生效时间及受影响报告/问题。不得静默覆盖历史版本或追溯性改写原始审查标准。
-5. 若变更改变审查对象、核心目标或评价框架，或令原基线失去代表性，应评估启动新 Full Review 周期。新周期只有在成功建立新的有效基线后才生效。
-6. Incremental Review 和 Revision 只能提出建议、记录证据与影响，不因提出变更而获得修改冻结文件的权限。
-
-`cycle-log.md` 是冻结文档变更提议及裁定的追加式权威记录；`manifest.md` 只索引相关事件及其状态，不复制裁定内容。不得建立与现有权威周期记录竞争的第二套台账。
+`review-design.md`、`review-framework.md` 和 `baseline.md` 在 Full Review 阶段创建并确定。它们是所属周期的固定材料，后续 Incremental Review 和 Revision 阶段只读取，不修改。
