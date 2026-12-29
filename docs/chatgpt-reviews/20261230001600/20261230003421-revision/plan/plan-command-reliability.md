@@ -311,13 +311,13 @@
   将：
 
   ```bash
-  grep -c '^- \\[第' src/SUMMARY.md
+  grep -c '^- \[第' src/SUMMARY.md
   ```
 
   修改为：
 
   ```bash
-  grep -c '^- \\[第' src/SUMMARY.md
+  grep -c '^- \[第' src/SUMMARY.md
   ```
 
   保持原有用途：从仓库根目录统计章节目录条目。
@@ -327,7 +327,7 @@
   使用与正文完全相同的正确命令：
 
   ```bash
-  grep -c '^- \\[第' src/SUMMARY.md
+  grep -c '^- \[第' src/SUMMARY.md
   ```
 
   保留预期输出 `105`，但实际验证时以当前 `src/SUMMARY.md` 的章节数量为准。
@@ -402,7 +402,7 @@
   从仓库根目录运行：
 
   ```bash
-  grep -c '^- \\[第' src/SUMMARY.md
+  grep -c '^- \[第' src/SUMMARY.md
   ```
 
   预期：命令正常退出，不再出现 `Unmatched [`；计数与当前 SUMMARY 中的章节条目数量一致。
