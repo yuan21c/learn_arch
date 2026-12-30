@@ -39,9 +39,6 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install mermaid-cli (mmdc)
-        run: npm install -g @mermaid-js/mermaid-cli
-
       - name: Build book
         run: mdbook build
 
