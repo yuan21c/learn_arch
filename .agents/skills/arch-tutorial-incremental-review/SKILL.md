@@ -23,7 +23,7 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 允许读取项目、Git 历史、差异、测试/构建结果及当前全量审查批次的历史审查材料；允许在所属批次归档范围内创建和维护本轮审查工作文档。
 
-**写入白名单仅限当前有效全量审查批次目录**：`docs/chatgpt-reviews/<所属全量审查批次标识>/`。允许新增或修改当前 IR 轮次目录中的 `incremental-review.md`、`issue-status.md`；按职责更新批次根目录的 `manifest.md`、`issue-register.md` 和 `cycle-log.md`。对 `manifest.md` 仅可更新本阶段负责的周期状态、IR 轮次索引、文档索引、最近事件摘要及最近更新时间；最近事件摘要必须对应本阶段追加到 `cycle-log.md` 的最新事件。不得更改周期身份、Full Review 初始记录、Revision 索引或重写历史轮次。对 `issue-register.md` 仅可维护正式 ISSUE 状态及其状态事件；对 `cycle-log.md` 仅可追加本轮事件。除此之外，不得修改该批次内其他历史文档；不得修改 `docs/` 下其他批次或其他无关文档，也不得修改 `.agents/`、教程正文或其他项目文件。
+**写入白名单仅限当前有效全量审查批次目录**：`docs/reviews/<所属全量审查批次标识>/`。允许新增或修改当前 IR 轮次目录中的 `incremental-review.md`、`issue-status.md`；按职责更新批次根目录的 `manifest.md`、`issue-register.md` 和 `cycle-log.md`。对 `manifest.md` 仅可更新本阶段负责的周期状态、IR 轮次索引、文档索引、最近事件摘要及最近更新时间；最近事件摘要必须对应本阶段追加到 `cycle-log.md` 的最新事件。不得更改周期身份、Full Review 初始记录、Revision 索引或重写历史轮次。对 `issue-register.md` 仅可维护正式 ISSUE 状态及其状态事件；对 `cycle-log.md` 仅可追加本轮事件。除此之外，不得修改该批次内其他历史文档；不得修改 `docs/` 下其他批次或其他无关文档，也不得修改 `.agents/`、教程正文或其他项目文件。
 
 禁止修改教程正文、示例、脚本、配置、构建/CI、项目元数据及其他被审查对象；禁止自动格式化、删除、移动或重命名项目文件；禁止推送、切换/重置分支或改写 Git 历史。
 
@@ -43,9 +43,9 @@ description: 以所属全量审查批次建立的固定基线为起点，审查�
 
 不得仅根据目录名、文件名、修改时间或 Git 提交时间推断批次身份。目录结构只用于定位文件，不是批次身份的唯一依据。
 
-本项目的全量审查批次根目录统一为 `docs/chatgpt-reviews/<全量审查批次时间戳>/`。全量审查报告及基线材料位于该根目录。增量审查材料必须归档在所属批次根目录下独立的轮次子目录中：
+本项目的全量审查批次根目录统一为 `docs/reviews/<全量审查批次时间戳>/`。全量审查报告及基线材料位于该根目录。增量审查材料必须归档在所属批次根目录下独立的轮次子目录中：
 
-`docs/chatgpt-reviews/<全量审查批次时间戳>/<轮次时间戳>-incremental-review/`
+`docs/reviews/<全量审查批次时间戳>/<轮次时间戳>-incremental-review/`
 
 每轮目录至少包含：
 - `incremental-review.md`：本轮增量审查正式报告。
@@ -213,7 +213,7 @@ Git diff 只用于发现变化，不直接决定最终审查范围。每项重�
 
 所有增量审查文档必须放在所属全量审查批次根目录下独立的轮次子目录：
 
-`docs/chatgpt-reviews/<全量审查批次时间戳>/<轮次时间戳>-incremental-review/`
+`docs/reviews/<全量审查批次时间戳>/<轮次时间戳>-incremental-review/`
 
 每轮至少包含：
 - `incremental-review.md`：本轮正式报告。
