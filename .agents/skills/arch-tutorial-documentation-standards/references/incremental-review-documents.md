@@ -1,7 +1,7 @@
 # Incremental Review 轮次文档规范
 
 ## 1. 轮次身份与目录
-每轮目录：docs/chatgpt-reviews/<cycle-id>/<YYYYMMDDHHmmss>-incremental-review/
+每轮目录：docs/reviews/<cycle-id>/<YYYYMMDDHHmmss>-incremental-review/
 
 必需文件：
 - incremental-review.md：本轮正式审查报告。
