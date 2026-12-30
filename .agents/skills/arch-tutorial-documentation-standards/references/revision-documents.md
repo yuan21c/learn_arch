@@ -1,15 +1,17 @@
 # Revision 轮次文档规范
 
 ## 1. 轮次身份、目录与文件
-每轮目录：docs/reviews/<cycle-id>/<YYYYMMDDHHmmss>-revision/
+每轮目录：`docs/reviews/<cycle-id>/<YYYYMMDDHHmmss>-revision/`
 
 必需结构：
+```
 <round-id>-revision/
 ├── revision-plan.md
 ├── plan/
 │   ├── plan-<task-name>.md
 │   └── ...
 └── revision-report.md
+```
 
 revision-plan.md 是唯一总体计划，定义范围、目标、依赖、子计划索引、顺序、批准边界和总体验收。总体计划必须先获用户明确批准，之后才可编写子计划；每份子计划必须单独获批后方可执行。plan/plan-*.md 是独立子计划，文件名由任务语义决定并以 plan- 开头。revision-report.md 是唯一最终执行与验收报告。
 
