@@ -1,7 +1,7 @@
 # Revision 轮次文档规范
 
 ## 1. 轮次身份、目录与文件
-每轮目录：docs/chatgpt-reviews/<cycle-id>/<YYYYMMDDHHmmss>-revision/
+每轮目录：docs/reviews/<cycle-id>/<YYYYMMDDHHmmss>-revision/
 
 必需结构：
 <round-id>-revision/
