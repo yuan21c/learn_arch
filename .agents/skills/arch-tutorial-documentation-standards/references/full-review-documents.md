@@ -1,7 +1,7 @@
 # Full Review 周期文档规范
 
 ## 1. 周期身份与根目录
-每次 Full Review 创建全新、独立的周期。根目录固定为 docs/chatgpt-reviews/<YYYYMMDDHHmmss>/；周期 ID 在开始时确定，整个周期不变。目录名用于定位，所有文档正文仍必须显式写入 cycle ID。
+每次 Full Review 创建全新、独立的周期。根目录固定为 docs/reviews/<YYYYMMDDHHmmss>/；周期 ID 在开始时确定，整个周期不变。目录名用于定位，所有文档正文仍必须显式写入 cycle ID。
 
 不得读取、继承或复用其他 Full Review 周期的报告、基线、ISSUE、状态或结论。公共文档规范和通用 Superpowers Skills 属于流程定义，不是历史周期材料。
 
