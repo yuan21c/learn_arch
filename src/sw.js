@@ -12,13 +12,7 @@ const CORE_URLS = [
   "./fonts/FZSSK.TTF",
   "./fonts/MesloLGS-LXGW-WenKai-Regular.ttf",
   "./fonts/MesloLGS NF Regular.ttf",
-  "./fonts/FZXBS_GBK.ttf",
-  "./search/index.html",
-  "./search/search-index.js",
-  "./search/swiper.min.js",
-  "./search/swiper.min.css",
-  "./highlight.min.js",
-  "./highlight.min.css"
+  "./fonts/FZXBS_GBK.ttf"
 ];
 
 const STATIC_DESTINATIONS = new Set([
