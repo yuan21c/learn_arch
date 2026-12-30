@@ -34,7 +34,7 @@ description: 对 Linux 与 Arch Linux 教程执行系统性、独立的全量质
 
 允许读取项目文件、当前 Git 状态、构建配置、测试和相关技术资料；允许创建和维护本轮全量审查批次目录内的审查文档。
 
-**写入白名单仅限本轮全量审查批次目录**：`docs/chatgpt-reviews/<本轮全量审查批次标识>/`。必须在该目录创建并维护 `manifest.md`，并创建本轮 Full Review 负责的其他核心文档。Full Review 仅可维护 `manifest.md` 中由 Full Review 负责的周期初始信息、基线信息、Full Review 文档索引和本阶段状态；不得改写后续阶段已追加的历史轮次或事件。不得修改其他审查批次、`docs/` 下其他文档、`.agents/` 或其他目录中的文件。
+**写入白名单仅限本轮全量审查批次目录**：`docs/reviews/<本轮全量审查批次标识>/`。必须在该目录创建并维护 `manifest.md`，并创建本轮 Full Review 负责的其他核心文档。Full Review 仅可维护 `manifest.md` 中由 Full Review 负责的周期初始信息、基线信息、Full Review 文档索引和本阶段状态；不得改写后续阶段已追加的历史轮次或事件。不得修改其他审查批次、`docs/` 下其他文档、`.agents/` 或其他目录中的文件。
 
 禁止修改教程正文、示例代码、脚本、配置、构建/CI、项目元数据及其他被审查对象；禁止自动格式化、删除、移动或重命名项目文件；禁止推送、切换/重置分支或改写 Git 历史。
 
@@ -215,7 +215,7 @@ FR 只描述本轮实际发现的问题。不要加入历史状态、历史关�
 
 ChatGPT 独立生成的全量审查批次统一归档到：
 
-`docs/chatgpt-reviews/<YYYYMMDDHHmmss>/`
+`docs/reviews/<YYYYMMDDHHmmss>/`
 
 其中目录名是全量审查批次标识。时间戳使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符；在批次开始时确定，并在该批次整个生命周期内保持不变。不得覆盖已存在的批次目录；若发生冲突，必须重新确定唯一时间戳。
 
