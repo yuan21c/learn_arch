@@ -235,7 +235,7 @@ docs/
         ├── full-review.md
         ├── <轮次时间戳>-revision/
         │   ├── revision-plan.md
-        │   ├── plan/
+        │   ├── plan/                         # 仅在需要拆分计划时创建
         │   │   └── plan-<task-name>.md
         │   └── revision-report.md
         └── <轮次时间戳>-incremental-review/
@@ -243,7 +243,7 @@ docs/
             └── issue-status.md
 ```
 
-Revision 和 Incremental Review 的轮次时间戳也统一使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符。每一轮使用独立子目录；同一轮的相关文档放在该轮目录中。子目录内文件名不再添加时间戳。目录名用于轮次归档和定位，不能替代文档中明确记录的批次标识。
+Revision 和 Incremental Review 的轮次时间戳也统一使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符。每一轮使用独立子目录；同一轮的相关文档放在该轮目录中。子目录内文件名不再添加时间戳。Revision 目录始终包含 `revision-plan.md` 和 `revision-report.md`；仅在需要拆分计划时创建 `plan/` 及其子计划，无需拆分时不创建该目录。目录名用于轮次归档和定位，不能替代文档中明确记录的批次标识。
 
 必须创建八份核心文档，结构遵循 references/full-review-documents.md：manifest.md、review-design.md、review-framework.md、baseline.md、coverage.md、issue-register.md、cycle-log.md、full-review.md。项目概览并入 review-design.md；验证证据归入对应报告、ISSUE 记录或周期日志，不另建平行核心文档。
 
