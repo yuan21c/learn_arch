@@ -54,7 +54,7 @@
 | FR-006 | 已解决 | 实验域名已由 `.local` 改为 `.test`，并补充特殊用途域名说明。 |
 | FR-007 | 已解决 | README 已移除指向 `SUMMARY.md` 的失效链接，改为说明通过 mdBook 侧边栏查看目录。 |
 | FR-008 | 已解决 | 第 34 章附录范围已更新为 102–105。 |
-| FR-009 | 已解决 | grep 正则已修正为 `grep -c '^- \\[第' src/SUMMARY.md`。 |
+| FR-009 | 已解决 | grep 正则已修正为 `grep -c '^- \[第' src/SUMMARY.md`。 |
 | FR-010 | 已解决 | 直接读取 PNG IHDR 确认 `icon-192.png` 为 192×192、`icon-512.png` 为 512×512，与 manifest 声明一致。 |
 | FR-011 | 已解决 | workflow 已移除未使用的 Mermaid CLI 安装步骤；后续 GitHub Actions 构建和 Pages 部署运行成功。 |
 
