@@ -52,3 +52,18 @@
 ## 文件范围
 
 本目录包含本周期的八份核心文档及 Revision 轮次文档。未修改 `docs/reviews/`、其他审查周期或本轮授权范围以外的教程与工程文件。
+
+
+## Incremental Review 轮次
+
+### IR-001 — 首次增量审查
+
+- 轮次目录：[20270101003118-incremental-review/](20270101003118-incremental-review/)
+- 审查报告：[incremental-review.md](20270101003118-incremental-review/incremental-review.md)
+- Finding 状态快照：[issue-status.md](20270101003118-incremental-review/issue-status.md)
+- 审查时 HEAD：`76b9ded5e977beb3dabc809efa646e517f7da905`
+- 累计变化：29 个提交、29 个文件。
+- 状态：审查分析与归档完成；Full Review 周期保持开放。
+- Findings：10 项已解决，FR-004 部分解决；新增独立 IR 0 项。
+- 最近事件：2027-01-01 首次 Incremental Review 归档。
+- 关闭门禁：FR-004 仍有无超时 tcpdump 练习命令，须修订并由后续 Incremental Review 复核。
