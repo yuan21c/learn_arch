@@ -43,3 +43,27 @@
 - 第五篇按场景选择学习深度。
 - Full Review 核心文档完成归档。
 - 本周期未修改教程正文、项目配置或构建工作流。
+
+## 2026-12-30 — Revision 20261230003421 完成修订与归档
+
+### 计划与实施
+- Revision 总体计划及五份子计划均已归档。
+- 子计划 1：修订第 27 章 DNS 角色、解析行为及实验域名。
+- 子计划 2：修订第 28、40、102 章的抓包等待、fstab 写入权限及 grep 正则。
+- 子计划 3：修订 README 与第 34 章的课程导航、篇章定位及附录范围。
+- 子计划 4：修订 `src/sw.js` 核心预缓存清单，移除六个不存在的资源路径。
+- 子计划 5：从 workflow 删除未使用的 Mermaid CLI 安装步骤，保留 `mdbook-mermaid` 与既有构建部署流程。
+
+### 特别说明
+- FR-010 图标未在本轮修改；用户确认仓库图标已更新为 192×192，留待 Incremental Review 复核。
+- DNS 子计划的两个项目文件提交使用英文 `DNS` scope，与中文 scope 约定不一致；本轮如实记录，未重写既有提交历史。
+- 各子计划完成了静态内容复核及相应 GitHub 回读。
+- mdBook 完整构建、PWA 构建产物检查、tcpdump/genfstab/grep 实验复测、workflow YAML 解析和 GitHub Actions 实际运行验证尚未执行。
+
+### 归档与状态
+- Revision 整体报告：`20261230003421-revision/revision-report.md`。
+- Full Review manifest 已增加 Revision 轮次索引。
+- 本日志追加 Revision 收尾记录。
+- `issue-register.md` 未修改；FR-001 至 FR-011 均等待后续 Incremental Review 依据证据复核。
+- 本轮未执行 Incremental Review，未创建或合并 PR。
+- Revision 状态：计划内修订实施与文档归档完成；技术复测及 Finding 状态复核待后续流程处理。
