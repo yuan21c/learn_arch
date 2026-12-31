@@ -9,7 +9,7 @@
 - 固定基线：`99cc1e93a7f95749636f3639d5fa260d8a0bf107`
 - 基线提交时间：2026-12-29 14:35:43 UTC
 - 报告归档：`docs/chatgpt-reviews/20261230001600/`
-- 状态：Full Review 已完成；Revision `20261230003421` 已完成修订实施与归档，待后续 Incremental Review 复核 Findings。
+- 状态：Full Review 已完成；Revision `20261230003421` 已完成；Incremental Review 至 IR-002 已完成，当前周期已关闭。
 
 本周期独立建立。审查对象是固定 Commit 的远程文件树，不代表任何本地工作区状态。后续 `master` 的移动不会改变本报告的审查对象。
 
@@ -67,3 +67,21 @@
 - Findings：10 项已解决，FR-004 部分解决；新增独立 IR 0 项。
 - 最近事件：2027-01-01 首次 Incremental Review 归档。
 - 关闭门禁：FR-004 仍有无超时 tcpdump 练习命令，须修订并由后续 Incremental Review 复核。
+
+
+## Incremental Review 轮次
+
+### IR-002 — 第二次增量审查
+
+- 轮次目录：[20270101010906-incremental-review/](20270101010906-incremental-review/)
+- 审查报告：[incremental-review.md](20270101010906-incremental-review/incremental-review.md)
+- Finding 状态快照：[issue-status.md](20270101010906-incremental-review/issue-status.md)
+- 固定基线：`99cc1e93a7f95749636f3639d5fa260d8a0bf107`
+- 审查时 HEAD：`97fb39dec1660cdf278c806ebe5755c1e19fd2e6`
+- 累计变化：40 个提交、31 个文件；IR-001 快照之后新增 11 个提交、11 个文件。
+- 状态：审查、状态同步与归档完成。
+- Findings：FR-001 至 FR-011 全部已解决；FR-004 在本轮由部分解决更新为已解决。
+- 新增独立 IR：0 项；回归：0 项。
+- 周期状态：**已完成**。所有正式 ISSUE 均已解决，无未解决、部分解决、回归或待验证项。
+- 最近事件：2027-01-01 IR-002 完成，Full Review 周期关闭。
+- 限制：仅审查远程 `master`；第 28 章实际抓包运行时验证及部分历史实验复测未执行，详见本轮报告。
