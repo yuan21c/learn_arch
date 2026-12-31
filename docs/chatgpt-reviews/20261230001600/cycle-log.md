@@ -67,3 +67,29 @@
 - `issue-register.md` 未修改；FR-001 至 FR-011 均等待后续 Incremental Review 依据证据复核。
 - 本轮未执行 Incremental Review，未创建或合并 PR。
 - Revision 状态：计划内修订实施与文档归档完成；技术复测及 Finding 状态复核待后续流程处理。
+
+
+## 2027-01-01 — 首次 Incremental Review（IR-001）完成
+
+### 输入与范围
+- Full Review 批次：`20261230001600`。
+- 固定基线：`99cc1e93a7f95749636f3639d5fa260d8a0bf107`。
+- 审查时 `master` HEAD：`76b9ded5e977beb3dabc809efa646e517f7da905`。
+- 基线至 HEAD：29 个提交、29 个变化文件；Merge Base 与固定基线一致。
+- 本批次此前没有已完成的 Incremental Review；本轮为首次 IR。
+- 本轮仅核验 GitHub 远程 `master`，不代表本地工作区状态。
+
+### 复核结果
+- FR-001、FR-002、FR-003、FR-005、FR-006、FR-007、FR-008、FR-009、FR-010、FR-011：已解决。
+- FR-004：部分解决。正文主脚本已有 timeout，但后续练习仍保留无超时的 `tcpdump -c 20` 命令。
+- 新增独立 IR：0 项；FR-004 残留不重复登记。
+- FR-010：通过 PNG IHDR 确认 192 图标为 192×192、512 图标为 512×512。
+- FR-011：对应 GitHub Actions Run ID `52768684417`（Run #55）成功，构建与 Pages 部署步骤完成。
+- 完整 mdBook/PWA 离线产物检查、tcpdump/genfstab/grep/DNS 实验复测等仍未执行，详见本轮报告。
+
+### 周期判断
+- 周期保持开放；FR-004 尚未完全解决。
+- 不改变 Full Review 固定基线。
+- 本轮没有修改教程、技能、配置或 CI；没有创建或合并 PR。
+- 审查报告与状态快照归档于 `20270101003118-incremental-review/`。
+- `manifest.md`、`issue-register.md` 与本日志已同步本轮状态。
