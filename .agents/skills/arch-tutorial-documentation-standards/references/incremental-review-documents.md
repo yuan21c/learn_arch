@@ -10,7 +10,9 @@
 周期级 issue-register.md 与 cycle-log.md 只位于周期根目录，不得在轮次目录复制第二份权威台账或周期日志。每份轮次文档必须显式记录 cycle ID、round ID、固定基线 SHA 和当前项目快照。
 
 ## 2. 必读输入
-每轮必须读取周期根目录的 manifest.md、baseline.md、issue-register.md、cycle-log.md；以及相关 review-design.md、review-framework.md、coverage.md、full-review.md。
+每轮开始时，首先读取周期根目录的 `manifest.md` 并检查 `cycle_status`。仅当值为 `in_progress` 时，才可继续启动本轮；若为 `completed`，必须停止，不得继续该批次或创建新 IR；字段缺失、值无效、与 `cycle-log.md` 的 `Cycle Completed` 事件冲突或无法确认时，暂停并核实，不得推断周期仍开放。
+
+每轮还必须读取周期根目录的 manifest.md、baseline.md、issue-register.md、cycle-log.md；以及相关 review-design.md、review-framework.md、coverage.md、full-review.md。
 
 若本周期已有已完成的 Incremental Review，必须读取最近一次已完成轮次的 incremental-review.md 和 issue-status.md。若尚无已完成的 Incremental Review，必须检查周期目录并记录不存在历史 IR 轮次的核实结果；首次 IR 不得虚构上一轮报告或状态快照，其输入改为本周期八份 Full Review 核心文档、有效 baseline.md 和初始 issue-register.md。
 
@@ -54,5 +56,11 @@
 ## 6. cycle-log 更新规则
 本轮结束时向周期级 cycle-log.md 追加一条事件摘要，记录 round ID、审查范围、主要结果、新 IR/状态变化、关联 ISSUE、报告路径、阻塞和下游交接。不得将完整 ISSUE 状态历史复制进日志。
 
+若本轮满足第 7 节全部周期完成条件，必须在同一轮将 manifest 的 `cycle_status` 更新为 `completed`，并记录 `completed_at`、`completed_by_round`、`completion_report`；随后追加 `Cycle Completed` 终止事件。终止事件至少记录时间戳、事件类型、IR round ID、判定报告路径、完成条件核验摘要和“该批次终止、不得继续启动 IR/Revision”的效力说明。manifest 的最近事件摘要和更新时间必须同步指向该事件。
+
+若本轮未满足周期完成条件，保持 `cycle_status: in_progress`，不得写入完成信息字段或追加 `Cycle Completed` 事件。
+
 ## 7. 完成门槛
 必读输入已核实；固定基线未改变；累计变化已覆盖；新 IR 已登记；正式状态事件已同步；issue-status 与 issue-register 一致；证据和引用可定位；未执行验证、限制、待批准事项和周期完成结论已记录；cycle-log 已追加本轮摘要。
+
+周期完成时，除报告中记录逐项判定依据外，还必须完成 manifest 终止字段和 `Cycle Completed` 日志事件的同步；两者缺一不得宣称周期已正式关闭。

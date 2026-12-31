@@ -20,6 +20,8 @@
 
 ## 2. 启动读取清单
 
+启动任何本批次 Revision 前，必须首先读取周期根目录 `manifest.md` 并检查 `cycle_status`。仅当值为 `in_progress` 时才可继续；若为 `completed`，必须停止，不得制定或执行新修订；字段缺失、值无效、与 `cycle-log.md` 的 `Cycle Completed` 事件冲突或无法确认时，暂停并核实，不得推断周期仍开放。
+
 无条件必读：
 - 周期上下文：`manifest.md`、`baseline.md`、`issue-register.md`、`cycle-log.md`。
 - 当前批次 Full Review 正式报告、待修订 FR 原始记录及其证据。
@@ -77,7 +79,7 @@
 
 ## 7. cycle-log 更新规则
 
-Revision 在本轮结束时，按职责更新周期级 `manifest.md` 中本阶段的 Revision 轮次/文档索引及最近更新时间，并向 `cycle-log.md` 追加事件摘要，记录 round ID、计划模式（单计划/拆分计划）、计划批准状态、已批准及实际执行的任务（拆分模式下记录子计划）、执行结果、验证、偏离计划、残留问题、相关 ISSUE 和 `revision-report.md` 路径。只追加事件，不更新 ISSUE 状态历史；不得改写其他阶段的 manifest 字段或历史事件。
+Revision 在本轮结束时，按职责更新周期级 `manifest.md` 中本阶段的 Revision 轮次/文档索引及最近更新时间，并向 `cycle-log.md` 追加事件摘要，记录 round ID、计划模式（单计划/拆分计划）、计划批准状态、已批准及实际执行的任务（拆分模式下记录子计划）、执行结果、验证、偏离计划、残留问题、相关 ISSUE 和 `revision-report.md` 路径。只追加事件，不更新 ISSUE 状态历史；不得改写其他阶段的 manifest 字段或历史事件。Revision 对 `cycle_status`、`completed_at`、`completed_by_round` 和 `completion_report` 始终只读，不得创建、修改或撤销周期终止标记。
 
 ## 8. 完成门槛
 

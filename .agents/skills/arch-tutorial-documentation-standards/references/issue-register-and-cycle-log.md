@@ -36,6 +36,18 @@ cycle-log.md 回答“这个审查周期经历了什么”，不是 ISSUE 状态
 
 日志只追加，不重写或删除历史事件。更正时追加更正事件并指向原记录。
 
+### 5.1 Cycle Completed 终止事件
+
+当 Incremental Review 依据其周期完成条件正式关闭批次时，必须追加事件类型为 `Cycle Completed` 的终止事件。该事件至少记录：
+- 带时区的完成时间。
+- 事件类型：`Cycle Completed`。
+- 作出判定的 Incremental Review round ID。
+- 正式判定报告的相对路径。
+- 全部周期完成条件的核验摘要，包括 ISSUE 最终状态、新问题/回归情况、累计变化覆盖和关键验证缺口。
+- 明确终止效力：该 Full Review 批次已结束，不得再启动该批次的 Incremental Review 或 Revision；后续项目变化须由用户决定是否启动新的 Full Review 批次。
+
+该事件只能由 Incremental Review 在完成判定后追加；只追加，不得覆盖、删除或撤销。若记录有误，只能追加更正事件并引用原事件，不能移除终止事件或将周期恢复为进行中。
+
 ## 6. cycle-log 维护权限
 - Full Review：创建日志并记录周期建立、基线、覆盖和正式报告事件。
 - Incremental Review：追加本轮变化、ISSUE 复核、正式状态变化和周期判定事件。

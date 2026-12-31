@@ -23,6 +23,8 @@
 ## 3. manifest.md 字段
 必须记录：
 - cycle ID、仓库标识、创建时间、周期状态。
+- 机器可读周期状态字段 `cycle_status`，仅允许 `in_progress`（进行中）和 `completed`（已完成）；Full Review 初始化为 `in_progress`。
+- 当 `cycle_status: completed` 时，必须同时记录 `completed_at`、`completed_by_round` 和 `completion_report`，分别指向完成时间、作出判定的 IR round ID 和正式判定报告相对路径；周期进行中时不得预填这些完成信息。
 - Full Review 分支、完整 HEAD SHA、提交时间和工作区状态。
 - 基线状态（有效/未建立）、有效性理由和限制。
 - 八份核心文档的路径、文档状态和职责。
@@ -36,13 +38,16 @@ manifest 是周期导航入口，不是 ISSUE 状态权威来源。三阶段更�
 | cycle ID、仓库身份、创建时间 | 创建并维护初始值 | 只读 | 只读 |
 | Full Review 分支、HEAD SHA、提交时间、工作区状态和基线结论 | 创建并维护 | 只读 | 只读 |
 | Full Review 核心文档索引与状态 | 创建并维护 | 只读 | 只读 |
-| 周期状态 | 初始化 | 按本轮审查裁定更新 | 只读，不得自行宣布周期完成 |
+| 周期状态（`cycle_status`） | 初始化为 `in_progress` | 唯一有权在满足周期完成条件后更新为 `completed` | 只读，不得修改或重置 |
+| `completed_at`、`completed_by_round`、`completion_report` | 不设置 | 与 `cycle_status: completed` 同步写入 | 只读 |
 | IR 轮次索引及其报告/状态文档索引 | 初始化为空或按实际记录 | 创建并维护本阶段条目 | 只读 |
 | Revision 轮次索引及其计划/报告文档索引 | 初始化为空或按实际记录 | 只读 | 创建并维护本阶段条目 |
 | 最近事件摘要、最近更新时间 | 创建初始值 | 更新本轮事件摘要及时间 | 更新本轮事件摘要及时间 |
 | 历史轮次条目 | 不得改写后续阶段已追加的条目 | 只追加/维护本阶段条目，不得重写历史 | 只追加/维护本阶段条目，不得重写历史 |
 
 任何阶段更新 manifest 前，必须保留其他阶段字段和已有历史条目；不得通过整份文件重写删除、重排或篡改非本阶段负责的信息。
+
+`cycle_status` 是周期是否仍可继续的唯一机器可读终止标记，不是新增的 ISSUE 状态或第三种周期状态。`completed` 表示该批次终止，后续不得再启动该批次的 Incremental Review 或 Revision；不得通过重置字段、创建新轮次或改写历史报告恢复。只有 Incremental Review 可在完成判定后写入终止标记；Full Review 仅负责初始化，Revision 只读。
 
 ## 4. review-design.md 字段
 记录项目定位、目标读者、教学目标、必要项目背景、审查目标、对象、纳入/排除范围及理由、方法、取证策略、风险、优先顺序、技术环境/版本边界、已确认决策、假设、未知事项和待确认问题。
