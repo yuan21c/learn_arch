@@ -42,7 +42,7 @@ description: 对 Linux 与 Arch Linux 教程执行系统性、独立的全量质
 
 ## 2. 必须遵循的前置技能与流程
 
-必需文档规范：开始前读取项目根目录 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、.agents/skills/arch-tutorial-documentation-standards/references/full-review-documents.md 和 .agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md。该规范属于项目流程定义，不属于历史审查周期材料。
+必需文档规范：开始前读取项目根目录 .agents/skills/arch-tutorial-documentation-standards/SKILL.md、.agents/skills/arch-tutorial-documentation-standards/references/full-review-documents.md 和 .agents/skills/arch-tutorial-documentation-standards/references/issue-register-and-cycle-log.md。若本轮决定采用拆分模式，还必须读取 .agents/skills/arch-tutorial-documentation-standards/references/full-review-plan.md。上述规范属于项目流程定义，不属于历史审查周期材料。
 
 技能调用节点：项目定位和审查策略澄清时必须读取并遵循 .agents/skills/brainstorming/SKILL.md；编写中文审查文档时按需读取 .agents/skills/chinese-documentation/SKILL.md；完成归档前读取并遵循 .agents/skills/verification-before-completion/SKILL.md；创建 commit 前读取并遵循 .agents/skills/chinese-commit-conventions/SKILL.md。
 
@@ -62,10 +62,12 @@ Brainstorming 应澄清项目定位、目标读者、教学目标、审查边界
 2. 检查当前项目结构、项目指令和当前 Git 快照；不读取历史审查材料。
 3. Brainstorming。
 4. 确定审查范围、覆盖矩阵和验证策略。
-5. 逐项审查与交叉验证。
-6. 形成本轮问题记录和正式报告。
-7. 根据本轮审查快照判断是否满足建立新基线的条件。
-8. 归档、检查引用和覆盖情况，向用户汇报。
+5. 根据实际工作量与复杂度决定直接审查或采用拆分模式；不得仅按文件数或章节数机械决定。
+6. 若采用拆分模式，先完整确定全部子项结构并建立 `review-plan.md`，之后才能启动任何子项；若不拆分，沿用直接审查流程且不创建拆分辅助文档。
+7. 逐项审查与交叉验证；拆分模式下按已确定的子项规划执行，并在最终综合阶段完成全局验证。
+8. 形成本轮问题记录和唯一正式报告。
+9. 根据本轮审查快照判断是否满足建立新基线的条件。
+10. 归档、检查引用和覆盖情况，向用户汇报。
 
 每阶段应及时保存必要工作成果；不得把未执行的阶段写成已完成。
 
@@ -85,6 +87,14 @@ Brainstorming 应澄清项目定位、目标读者、教学目标、审查边界
 记录纳入项、排除项及理由。文件清单必须来自仓库实际内容。重要章节需阅读正文，不得仅根据文件名或摘要判断。
 
 建立知识地图、章节与知识点映射、先修依赖图、难度递进关系、实践项目映射。识别 Linux 通用行为、Arch 特定行为、上游软件行为和项目自定义约定之间的边界。
+
+### 按需拆分决策
+
+根据已确定的总体审查范围、知识关联复杂度、证据收集与验证工作量、跨章节分析需求和可管理性，判断是否需要拆分。工作量适中时直接执行现有 Full Review 流程，不创建 `review-plan.md` 或 `sub-reviews/`。工作量大或复杂到难以可靠组织、追踪和复核时，才采用拆分模式。
+
+拆分仅是 Full Review 的执行组织方式，不是多个独立 Full Review；不得缩小、抽样或遗漏总体审查范围。所有应审查对象和审查维度必须在完整规划中得到安排，包括明确由最终综合阶段执行的全局分析。
+
+采用拆分模式时，必须在任何子项开始前一次性确定全部子项的范围、排除内容、职责边界、输入、输出、依赖、执行条件、预期成果和验收条件，并将结构记录在周期根目录的 `review-plan.md`。完整结构确定后，才允许启动子项。子项进度由 `review-plan.md` 统一记录；子项工作记录保存在 `sub-reviews/`。具体字段和维护规则以 `references/full-review-plan.md` 为准。
 
 ## 4. 当前项目快照与 Git 状态
 
@@ -156,6 +166,20 @@ Brainstorming 应澄清项目定位、目标读者、教学目标、审查边界
 
 制定覆盖矩阵，至少记录每个应审查章节/文件的检查状态、范围、结果、问题关联和未检查原因。按章节/知识模块逐项检查，再做全局交叉分析。
 
+### 拆分模式的子项执行
+
+采用拆分模式时，`review-plan.md` 是完整拆分结构和子项进度的唯一权威来源。子项状态仅允许 `pending`、`in_progress`、`completed`、`blocked`；`completed` 仅表示该子项工作完成，不代表 Full Review 已完成，也不等同于周期 `cycle_status: completed`。子项工作记录不得另建权威进度表。
+
+子项记录是结构化、可复核的工作底稿，不是聊天纪要，也不是缩小版独立 Full Review 报告。每个子项应记录实际检查范围、执行过程、证据、技术与教学分析、候选发现、已检查但未发现问题的范围、未决事项、限制、子项结论及最终综合交接。具体格式遵循 `references/full-review-plan.md`。
+
+子项内部可以细化步骤、调整内部顺序，或补充实现原定目标必需的检查内容；不得改变既定职责边界，也不得影响其他子项的范围、输入、输出、依赖或验收条件。必要调整及其理由应记录在该子项工作记录中。
+
+任何跨子项调整必须先向用户说明原因、涉及子项、调整前后内容，以及对范围、工作量、进度、依赖和总体覆盖的影响，并取得用户明确同意。批准前维持原规划，不得先执行后补批。批准后更新 `review-plan.md` 和所有受影响的子项工作记录，保留原规划及完整变更历史；重大批准决策还须在 `cycle-log.md` 追加事件。
+
+子项之间允许存在依赖，也允许在依赖条件已满足、职责边界明确且不会造成遗漏或冲突时并行执行。并行不改变跨子项调整的审批要求。
+
+子项发现只能使用本周期工作底稿内的候选编号（如 `CAND-001`），不得在子项阶段分配正式 FR 编号或维护 ISSUE 状态。候选编号不属于正式 ISSUE 标识。正式综合阶段统一核对候选发现、合并重复项、处理冲突和证据缺口，再由 Full Review 分配周期内唯一 FR 编号并登记 `issue-register.md`。
+
 每个发现必须能定位并复核。记录原文/命令/配置、文件路径、章节、标题或行号（若稳定可用）、实际验证命令及输出摘要、权威来源及其适用版本。区分事实、推断和建议。外部来源应优先一手资料并记录 URL、访问日期、版本/适用条件。无法验证时明确标注，不得写成确定事实。
 
 问题编号使用本轮独立编号：
@@ -191,6 +215,19 @@ FR 只描述本轮实际发现的问题。不要加入历史状态、历史关�
 ## 7. 交叉验证与报告
 
 完成单项审查后，检查概念定义、命令行为、配置、先修关系、学习顺序、练习和项目之间的一致性。合并同根因重复发现，但保留不同影响的可追踪性。
+
+### 拆分模式的最终综合
+
+拆分模式下，子项完成不是最终综合的替代。Full Review 必须在最终综合阶段：
+
+1. 核对所有子项的完成、阻塞和交接情况，确认未完成工作及其影响已明确记录。
+2. 复核候选发现的证据、定位、分析和适用范围，合并重复候选，解决冲突并标明无法解决的事项。
+3. 检查跨子项知识依赖、教学衔接、技术事实和配置的一致性，以及拆分边界可能造成的遗漏。
+4. 补充必须从全局视角执行的分析和发现；不得假定子项分析的简单汇总已经覆盖全局关系。
+5. 将最终实际覆盖事实统一落实到 `coverage.md`，核对所有应审查对象和维度；子项工作记录不能取代或分散维护 `coverage.md`。
+6. 统一确认正式发现、分配本周期唯一 `FR-NNN` 编号，并登记到唯一权威 `issue-register.md`。
+
+`full-review.md` 仍是唯一正式 Full Review 报告，既有报告结构和职责不变。它可以引用子项工作记录作为证据和分析来源，但不得将子项记录拼接成多个并列正式报告，也不得改为仅提供子报告索引。
 
 正式报告至少包括：
 
@@ -233,6 +270,10 @@ docs/
         ├── issue-register.md
         ├── cycle-log.md
         ├── full-review.md
+        ├── review-plan.md                 # 仅在采用拆分模式时创建
+        ├── sub-reviews/                   # 仅在采用拆分模式时创建
+        │   ├── SR-001-<name>.md
+        │   └── SR-002-<name>.md
         ├── <轮次时间戳>-revision/
         │   ├── revision-plan.md
         │   ├── plan/                         # 仅在需要拆分计划时创建
@@ -245,7 +286,7 @@ docs/
 
 Revision 和 Incremental Review 的轮次时间戳也统一使用 24 小时制 `YYYYMMDDHHmmss`，不带分隔符。每一轮使用独立子目录；同一轮的相关文档放在该轮目录中。子目录内文件名不再添加时间戳。Revision 目录始终包含 `revision-plan.md` 和 `revision-report.md`；仅在需要拆分计划时创建 `plan/` 及其子计划，无需拆分时不创建该目录。目录名用于轮次归档和定位，不能替代文档中明确记录的批次标识。
 
-必须创建八份核心文档，结构遵循 references/full-review-documents.md：manifest.md、review-design.md、review-framework.md、baseline.md、coverage.md、issue-register.md、cycle-log.md、full-review.md。项目概览并入 review-design.md；验证证据归入对应报告、ISSUE 记录或周期日志，不另建平行核心文档。
+必须创建八份核心文档，结构遵循 references/full-review-documents.md：manifest.md、review-design.md、review-framework.md、baseline.md、coverage.md、issue-register.md、cycle-log.md、full-review.md。项目概览并入 review-design.md；验证证据归入对应报告、ISSUE 记录或周期日志，不另建平行核心文档。`review-plan.md` 和 `sub-reviews/` 仅在采用拆分模式时创建，属于辅助工作文档，不增加核心文档数量，也不得取代或建立与八份核心文档竞争的权威来源。`manifest.md` 索引这些辅助文档的路径、文档状态和职责，但不重复维护子项进度；子项进度以 `review-plan.md` 为唯一权威来源。
 
 每份核心文档必须明确记录所属全量审查批次标识，并遵循维护权限矩阵。基线记录必须包括：
 - 批次标识和报告路径。
@@ -268,7 +309,7 @@ Revision 和 Incremental Review 的轮次时间戳也统一使用 24 小时制 `
 
 ## 10. 完成标准
 
-只有在前置 brainstorming 已真实执行、范围已确定、当前项目快照和 Git 状态已检查、覆盖矩阵完整、所有应审查内容已检查、技术结论有证据、跨章节检查完成、本轮问题编号有效、报告已归档且基线结论准确时，才能宣称完成。
+只有在前置 brainstorming 已真实执行、范围已确定、当前项目快照和 Git 状态已检查、覆盖矩阵完整、所有应审查内容已检查、技术结论有证据、跨章节检查完成、本轮问题编号有效、报告已归档且基线结论准确时，才能宣称完成。采用拆分模式时，还必须确认完整拆分结构在子项启动前已确定、所有子项均已完成或其阻塞/未完成影响已明确处理、跨子项调整均有批准记录、最终综合和全局覆盖核验已完成、候选发现已统一裁定且正式 FR 已登记；仅所有子项状态为 `completed` 不足以判定 Full Review 完成。
 
 最终汇报审查范围、覆盖率/未检查项、FR 数量及优先级、主要风险、当前 Git 快照、基线 SHA 和有效性、报告路径及后续建议。不得声称执行了实际上未执行的检查。
 
