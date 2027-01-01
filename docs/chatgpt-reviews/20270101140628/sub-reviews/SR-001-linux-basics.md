@@ -1,14 +1,14 @@
 # SR-001 — Linux 基础（第 1–12 章）
 
-- cycle_id: \`20270101140628\`
-- sub_review_id: \`SR-001\`
+- cycle_id: `20270101140628`
+- sub_review_id: `SR-001`
 - phase: Full Review
-- planning_source: \`review-plan.md\` §4 SR-001
+- planning_source: `review-plan.md` §4 SR-001
 - scope: 第 1–12 章
-- status_authority: \`review-plan.md\`（本文件不维护权威进度状态）
+- status_authority: `review-plan.md`（本文件不维护权威进度状态）
 - record_status: completed
-- execution_snapshot: 远程 \`master\`，\`f6b7299e5037f7b31bee46070d9c4a2064a844df\`
-- completed_at: \`2027-01-02T00:46:00+08:00\`
+- execution_snapshot: 远程 `master`，`f6b7299e5037f7b31bee46070d9c4a2064a844df`
+- completed_at: `2027-01-02T00:46:00+08:00`
 
 ## 1. 目标与职责边界
 
@@ -35,17 +35,17 @@
 
 ### 3.1 输入
 
-- 本周期 \`command-teaching-guidelines.md\`、\`review-design.md\`、\`review-framework.md\`、\`review-plan.md\`。
+- 本周期 `command-teaching-guidelines.md`、`review-design.md`、`review-framework.md`、`review-plan.md`。
 - 第 1–12 章当前正文及其示例、练习和参考链接。
 - 与具体事实相对应的上游手册、POSIX 规范、GNU 文档、Linux 手册页、Arch Linux 文档及相关历史资料。
 
 ### 3.2 GitHub 快照
 
-- 仓库：\`yuan21c/learn_arch\`
-- 分支：\`master\`
-- 本次完成归档前核验的 HEAD：\`f6b7299e5037f7b31bee46070d9c4a2064a844df\`
-- 启动时快照：\`fe4c95d96155dddb966860721fb2fc4acee3b3b7\`
-- 两个快照之间恰有 2 个提交；GitHub compare 显示仅修改本周期的 \`review-plan.md\` 与本文件，没有教程正文或 SKILL 文件变更。因此，本子项检查的教程正文在该期间未因远程提交而改变。
+- 仓库：`yuan21c/learn_arch`
+- 分支：`master`
+- 本次完成归档前核验的 HEAD：`f6b7299e5037f7b31bee46070d9c4a2064a844df`
+- 启动时快照：`fe4c95d96155dddb966860721fb2fc4acee3b3b7`
+- 两个快照之间恰有 2 个提交；GitHub compare 显示仅修改本周期的 `review-plan.md` 与本文件，没有教程正文或 SKILL 文件变更。因此，本子项检查的教程正文在该期间未因远程提交而改变。
 - 本地工作区状态未核实；本记录不声称已检查本地未提交、暂存或未跟踪内容，也不建立 Full Review 有效基线。
 
 ### 3.3 执行方法
@@ -82,7 +82,7 @@
 
 - 用户明确授权归档 SR-001。
 - 归档前再次读取两个目标文件的当前内容与 blob SHA，并核验远程分支 HEAD。
-- 归档只修改本文件与权威进度文件 \`review-plan.md\`；不修改教程正文、SKILL、其他子项记录或其他审查文件。
+- 归档只修改本文件与权威进度文件 `review-plan.md`；不修改教程正文、SKILL、其他子项记录或其他审查文件。
 
 ## 5. 命令知识单元与教学分析
 
@@ -90,14 +90,14 @@
 
 | 知识域 | 主要命令/知识单元 | 教学重点与依赖 |
 |---|---|---|
-| Shell 与导航 | Shell 基本操作、\`pwd\`、\`cd\`、\`command\`、命令解析 | 当前工作目录、逻辑/物理路径、Shell 命令解析顺序 |
-| 文件与目录 | \`ls\`、\`file\`、\`stat\`、\`mkdir\`、\`touch\`、\`cp\`、\`mv\`、\`rm\`、\`find\` | 路径、文件类型、元数据、目录项、递归影响和删除风险 |
-| 文本与输出 | \`echo\`、\`printf\`、\`cat\`、\`head\`、\`tail\`、\`wc\`、\`sort\`、\`uniq\`、\`cut\`、\`tr\`、\`grep\` | 标准输入/输出/错误、行记录、管道组合、退出状态 |
-| 权限模型 | \`chmod\`、\`chown\`、\`chgrp\`、\`umask\`、SUID/SGID/Sticky | UID/GID、目录权限、特殊位、创建模式和权限边界 |
-| 深入授权 | \`getfacl\`、\`setfacl\`、\`getcap\`、\`setcap\`、\`getfattr\`、\`chattr\`、\`lsattr\`、\`namei\` | ACL mask、默认 ACL、file capabilities、扩展属性和路径逐级权限 |
-| 用户与组 | \`id\`、\`whoami\`、\`groups\`、\`getent\`、\`useradd\`、\`usermod\`、\`userdel\`、\`groupadd\`、\`groupdel\`、\`groupmod\`、\`gpasswd\`、\`newgrp\` | 主组/补充组、账号生命周期、身份切换及破坏性操作 |
-| 特权管理 | \`su\`、\`sudo\`、\`visudo\`、\`journalctl\`、sudoers 语法 | 身份验证、授权粒度、时间戳、审计和回退通道 |
-| 管道与重定向 | \`|\`、\`>\`、\`>>\`、\`2>\`、\`2>&1\`、\`pipefail\`、\`PIPESTATUS\` | 数据流、错误流、覆盖风险、组合命令失败传播和可验证回滚 |
+| Shell 与导航 | Shell 基本操作、`pwd`、`cd`、`command`、命令解析 | 当前工作目录、逻辑/物理路径、Shell 命令解析顺序 |
+| 文件与目录 | `ls`、`file`、`stat`、`mkdir`、`touch`、`cp`、`mv`、`rm`、`find` | 路径、文件类型、元数据、目录项、递归影响和删除风险 |
+| 文本与输出 | `echo`、`printf`、`cat`、`head`、`tail`、`wc`、`sort`、`uniq`、`cut`、`tr`、`grep` | 标准输入/输出/错误、行记录、管道组合、退出状态 |
+| 权限模型 | `chmod`、`chown`、`chgrp`、`umask`、SUID/SGID/Sticky | UID/GID、目录权限、特殊位、创建模式和权限边界 |
+| 深入授权 | `getfacl`、`setfacl`、`getcap`、`setcap`、`getfattr`、`chattr`、`lsattr`、`namei` | ACL mask、默认 ACL、file capabilities、扩展属性和路径逐级权限 |
+| 用户与组 | `id`、`whoami`、`groups`、`getent`、`useradd`、`usermod`、`userdel`、`groupadd`、`groupdel`、`groupmod`、`gpasswd`、`newgrp` | 主组/补充组、账号生命周期、身份切换及破坏性操作 |
+| 特权管理 | `su`、`sudo`、`visudo`、`journalctl`、sudoers 语法 | 身份验证、授权粒度、时间戳、审计和回退通道 |
+| 管道与重定向 | `|`、`>`、`>>`、`2>`、`2>&1`、`pipefail`、`PIPESTATUS` | 数据流、错误流、覆盖风险、组合命令失败传播和可验证回滚 |
 
 ### 5.2 难度与先修判断
 
@@ -112,7 +112,7 @@
 
 总体顺序基本合理：先建立 Shell、路径和文件对象认知，再进入文本处理与权限，随后深化 UID/ACL/Capabilities、用户管理和 sudo，最后用管道、重定向及综合实验组合前述能力。
 
-但“正文中出现过命令”不等于“后续实践已具备充分先修”。第 11 章综合实验中 \`tar\`、\`find -printf\`、\`chmod --reference\` 等操作需要明确先修或在实验中补足教学；不能只依赖读者自行查阅帮助信息。第 102 章速查表与正文教学映射留待 SR-008/最终综合阶段。
+但“正文中出现过命令”不等于“后续实践已具备充分先修”。第 11 章综合实验中 `tar`、`find -printf`、`chmod --reference` 等操作需要明确先修或在实验中补足教学；不能只依赖读者自行查阅帮助信息。第 102 章速查表与正文教学映射留待 SR-008/最终综合阶段。
 
 ## 6. 证据与候选发现
 
@@ -122,51 +122,51 @@
 
 | 候选 | 位置 | 发现摘要 | 裁定 | 初步优先级 |
 |---|---|---|---|---|
-| CAND-001 | 第 2 章，\`cd\` 命令说明/来源表 | 声称无选项，未讲 Bash \`cd -L/-P\` 与逻辑/物理路径关系 | 保留 | P2 |
-| CAND-002 | 第 3 章，\`file\` 命令说明 | 将 \`file\` 描述为 GNU coreutils 配套工具；Arch 中由独立 \`file\` 包提供 | 保留 | P2 |
+| CAND-001 | 第 2 章，`cd` 命令说明/来源表 | 声称无选项，未讲 Bash `cd -L/-P` 与逻辑/物理路径关系 | 保留 | P2 |
+| CAND-002 | 第 3 章，`file` 命令说明 | 将 `file` 描述为 GNU coreutils 配套工具；Arch 中由独立 `file` 包提供 | 保留 | P2 |
 | CAND-003 | 第 11 章，管道缓冲区说明 | 将默认容量直接写成 64 KiB/16 页，未限定页大小及内核管道限制 | 保留 | P2 |
-| CAND-004 | 第 2、10 章，\`command -v\` | \`-v\` 被解释为 verbose；对别名/函数/内置命令的输出解释也不一致 | 与 CAND-016 合并 | P2 |
-| CAND-005 | 第 9 章，sudo \`timestamp_timeout\` | 注释“免密缓存”容易与 \`NOPASSWD\` 混淆；实际是成功认证后的时间戳有效期 | 保留，低优先级 | P3 |
-| CAND-006 | 第 11 章，综合实验失败模式与回滚 | 回滚链使用 \`tar\`、\`find -printf\`、\`chmod --reference\`，先修/操作条件衔接不足 | 保留 | P2 |
-| CAND-007 | 第 3 章，\`cp/mv -n\` | 先推荐 \`-n\`，后文又称其弃用并推荐 \`--update=none\`，表述不一致 | 保留 | P2 |
-| CAND-008 | 第 4 章，示例代码块 | 相同的 \`seq 1 5 | tail -2\` 与 \`wc -l < data.txt\` 示例重复出现 | 保留 | P3 |
+| CAND-004 | 第 2、10 章，`command -v` | `-v` 被解释为 verbose；对别名/函数/内置命令的输出解释也不一致 | 与 CAND-016 合并 | P2 |
+| CAND-005 | 第 9 章，sudo `timestamp_timeout` | 注释“免密缓存”容易与 `NOPASSWD` 混淆；实际是成功认证后的时间戳有效期 | 保留，低优先级 | P3 |
+| CAND-006 | 第 11 章，综合实验失败模式与回滚 | 回滚链使用 `tar`、`find -printf`、`chmod --reference`，先修/操作条件衔接不足 | 保留 | P2 |
+| CAND-007 | 第 3 章，`cp/mv -n` | 先推荐 `-n`，后文又称其弃用并推荐 `--update=none`，表述不一致 | 保留 | P2 |
+| CAND-008 | 第 4 章，示例代码块 | 相同的 `seq 1 5 | tail -2` 与 `wc -l < data.txt` 示例重复出现 | 保留 | P3 |
 | CAND-009 | 第 8 章，账号管理命令来源 | 用户/组管理命令被归为 Unix V1 早期原型 | 并入 CAND-014 | P2 |
-| CAND-010 | 第 8 章，PAM 控制标志 | \`sufficient\` 被简化为模块成功即可允许，遗漏此前 \`required\` 失败对最终结果的约束 | 保留 | P2 |
-| CAND-011 | 第 8 章，\`newgrp\` | 被描述为 Shell 内置命令；Arch 的 \`newgrp\` 是 util-linux 提供的外部程序 | 保留 | P2 |
-| CAND-012 | 第 8 章，\`usermod -L\` | 将密码锁定表述为冻结整个账号；锁定密码不等于禁用所有认证路径 | 保留 | P1 |
-| CAND-013 | 第 5、7 章，\`getfattr -d\` | 将默认输出描述为完整扩展属性；默认范围主要是 \`user.*\` 命名空间 | 保留 | P2 |
+| CAND-010 | 第 8 章，PAM 控制标志 | `sufficient` 被简化为模块成功即可允许，遗漏此前 `required` 失败对最终结果的约束 | 保留 | P2 |
+| CAND-011 | 第 8 章，`newgrp` | 被描述为 Shell 内置命令；Arch 的 `newgrp` 是 util-linux 提供的外部程序 | 保留 | P2 |
+| CAND-012 | 第 8 章，`usermod -L` | 将密码锁定表述为冻结整个账号；锁定密码不等于禁用所有认证路径 | 保留 | P1 |
+| CAND-013 | 第 5、7 章，`getfattr -d` | 将默认输出描述为完整扩展属性；默认范围主要是 `user.*` 命名空间 | 保留 | P2 |
 | CAND-014 | 第 2–5、8、10、12 章等命令来源表 | 多项命令的 Unix 版本/历史来源归属不准确，且把首次开发、首次发行和手册收录混为一谈 | 保留为系统性候选；CAND-009 并入 | P2 |
-| CAND-015 | 第 2 章，\`pwd\` 来源表 | 逻辑路径选项写作小写 \`-l\`；应为 \`-L\`，物理路径为 \`-P\` | 保留 | P2 |
-| CAND-017 | 第 6、7 章，umask 公式及默认 ACL | \`666 & ~umask\`/\`777 & ~umask\` 被呈现为普遍创建结果，未充分限定请求模式和默认 ACL 影响 | 保留 | P2 |
+| CAND-015 | 第 2 章，`pwd` 来源表 | 逻辑路径选项写作小写 `-l`；应为 `-L`，物理路径为 `-P` | 保留 | P2 |
+| CAND-017 | 第 6、7 章，umask 公式及默认 ACL | `666 & ~umask`/`777 & ~umask` 被呈现为普遍创建结果，未充分限定请求模式和默认 ACL 影响 | 保留 | P2 |
 | CAND-018 | 第 6、7、11 章，权限备份/恢复 | 权限记录、tar 归档与 ACL 恢复条件未形成完整可执行恢复链；GNU tar 需显式启用 ACL 归档 | 保留，独立于 CAND-006 | P1 |
 | CAND-019 | 第 4 章，vi/Vim 历史 | 将 vi 与 Vim 的开发者和历史混写；两者应区分 | 保留 | P2 |
-| CAND-020 | 第 11 章，grep 无匹配处理 | 将 \`grep ... || true\` 作为通用处理，可能同时吞掉真正的执行错误 | 保留 | P1 |
-| CAND-021 | 第 11 章，综合实验第 5、6 步 | 在验证组成员之前先执行 \`chgrp wheel\`，步骤前置条件顺序不合理 | 与 CAND-030 合并 | P2 |
+| CAND-020 | 第 11 章，grep 无匹配处理 | 将 `grep ... || true` 作为通用处理，可能同时吞掉真正的执行错误 | 保留 | P1 |
+| CAND-021 | 第 11 章，综合实验第 5、6 步 | 在验证组成员之前先执行 `chgrp wheel`，步骤前置条件顺序不合理 | 与 CAND-030 合并 | P2 |
 | CAND-022 | 第 11 章，归档解包失败模式 | 将 tar 默认行为描述成普遍路径穿越风险；未准确区分 GNU tar 默认路径规范化与其他归档风险 | 保留，修正候选表述 | P1 |
-| CAND-023 | 第 6、7 章，权限修改入口 | 称 \`chmod\` 是修改权限的唯一入口，未区分传统 rwx mode 与 ACL 授权 | 保留 | P2 |
+| CAND-023 | 第 6、7 章，权限修改入口 | 称 `chmod` 是修改权限的唯一入口，未区分传统 rwx mode 与 ACL 授权 | 保留 | P2 |
 | CAND-024 | 第 8 章，账号增删改练习 | 固定用户名/组名无冲突检查；创建失败后可能继续修改/删除既有账号及家目录 | 保留 | P1 |
-| CAND-025 | 第 9 章，sudoers 实验清理 | 初步怀疑缺少清理 | 排除：章节已明确要求删除实验文件并再次运行 \`visudo -c\` | — |
+| CAND-025 | 第 9 章，sudoers 实验清理 | 初步怀疑缺少清理 | 排除：章节已明确要求删除实验文件并再次运行 `visudo -c` | — |
 | CAND-026 | 第 7 章，SUID 实验 | 在用户目录创建特权测试产物，但未明确给出完整清理步骤 | 保留 | P1 |
 | CAND-027 | 第 11 章，综合实验标题/目标 | “小组日志归档”与实际步骤产物不匹配，练习主要是日志分析、权限整改和巡检，没有真正生成归档产物 | 保留 | P2 |
-| CAND-028 | 第 7 章，file capabilities 示例 | \`/usr/local/bin/myserver\` 是占位路径，缺少可直接完成的实验二进制或明确准备步骤 | 保留 | P2 |
+| CAND-028 | 第 7 章，file capabilities 示例 | `/usr/local/bin/myserver` 是占位路径，缺少可直接完成的实验二进制或明确准备步骤 | 保留 | P2 |
 | CAND-029 | 第 11 章，退出状态说明 | 将退出码 1 的无匹配解释推广到 find；GNU find 无匹配但成功遍历时仍返回 0 | 保留 | P2 |
-| CAND-030 | 第 11 章，组身份验证 | \`getent group\` 成员列表不包含仅通过主 GID 属于该组的用户，不能作为完整成员判定 | 与 CAND-021 合并 | P2 |
+| CAND-030 | 第 11 章，组身份验证 | `getent group` 成员列表不包含仅通过主 GID 属于该组的用户，不能作为完整成员判定 | 与 CAND-021 合并 | P2 |
 
 ### 6.2 合并与排除规则
 
-- **CAND-004 + CAND-016**：共同根因是 \`command -v\` 的 Shell 命令解析语义没有准确、一致地表达。合并时保留第 2 章的错误选项释义和第 10 章的输出解释矛盾两处证据。
+- **CAND-004 + CAND-016**：共同根因是 `command -v` 的 Shell 命令解析语义没有准确、一致地表达。合并时保留第 2 章的错误选项释义和第 10 章的输出解释矛盾两处证据。
 - **CAND-009 + CAND-014**：账号/组管理命令的历史说法属于命令来源表系统性问题的一个组成部分，不重复建项。
-- **CAND-021 + CAND-030**：合并为综合实验中组成员资格检查不完整的问题；同时保留“先验证再执行 chgrp”的步骤顺序缺陷，以及主组用户可能不出现在 \`getent group\` 成员字段中的方法缺陷。
+- **CAND-021 + CAND-030**：合并为综合实验中组成员资格检查不完整的问题；同时保留“先验证再执行 chgrp”的步骤顺序缺陷，以及主组用户可能不出现在 `getent group` 成员字段中的方法缺陷。
 - **CAND-006 与 CAND-018 不合并**：CAND-006 关注实验使用了未充分教学的命令/知识单元；CAND-018 关注备份是否实际保留并能恢复 ACL/权限，两者根因和验收方式不同。
-- **CAND-025 排除**：第 9 章明确写出实验结束删除 drop-in 文件并再次执行 \`sudo visudo -c\`，已有清理闭环，不构成候选缺陷。
+- **CAND-025 排除**：第 9 章明确写出实验结束删除 drop-in 文件并再次执行 `sudo visudo -c`，已有清理闭环，不构成候选缺陷。
 
 ### 6.3 历史来源核验的边界
 
 命令历史不能只依据“Unix 早期”或单一版本标签判断。必须区分：内部开发时间、首次出现在某个 Unix 发行版、首次公开发行、首次出现在手册页，以及后续 BSD/PWB/System III 等分支的来源。
 
-本次核验确认若干表格把并非 Unix V1 的命令写成 V1，或给出不准确的版本归属。例如：\`echo\` 通常追溯至 V2；\`tail\` 属于 V7；\`uniq\` 见于 V3；\`tr\` 见于 V4；\`pwd\` 见于 V5；\`id\` 见于 System III；\`whoami\` 可追溯到 2BSD。相对地，\`sort\` 确实已见于 V1，不能把所有 V1 标注一概判错。
+本次核验确认若干表格把并非 Unix V1 的命令写成 V1，或给出不准确的版本归属。例如：`echo` 通常追溯至 V2；`tail` 属于 V7；`uniq` 见于 V3；`tr` 见于 V4；`pwd` 见于 V5；`id` 见于 System III；`whoami` 可追溯到 2BSD。相对地，`sort` 确实已见于 V1，不能把所有 V1 标注一概判错。
 
-对于 \`sed\`、\`head\` 等历史记录存在不同资料对“首次出现”口径不一致的情况，本子项不强行确定唯一最早版本；正式综合时若保留该发现，应要求报告明确来源口径和证据置信度。CAND-014 的核心不是追求每条命令都附带历史，而是纠正现有错误归属，并避免把历史表格当作没有必要限定的精确事实。
+对于 `sed`、`head` 等历史记录存在不同资料对“首次出现”口径不一致的情况，本子项不强行确定唯一最早版本；正式综合时若保留该发现，应要求报告明确来源口径和证据置信度。CAND-014 的核心不是追求每条命令都附带历史，而是纠正现有错误归属，并避免把历史表格当作没有必要限定的精确事实。
 
 ## 7. 关键技术事实与证据索引
 
@@ -174,26 +174,26 @@
 
 | 主题 | 核验结论 | 参考来源 |
 |---|---|---|
-| Bash \`cd\` | 支持 \`-L\` 逻辑路径与 \`-P\` 物理路径语义 | GNU Bash Manual, Bourne Shell Builtins: https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html |
-| \`command -v\` | POSIX \`-v\` 用于报告 Shell 对命令名的解释/解析结果，不是 verbose | POSIX \`command\`: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/command.html |
-| Arch \`file\` | \`file\` 为独立工具/软件包，不属于 GNU coreutils 命令集 | Arch Linux package: https://archlinux.org/packages/extra/x86_64/file/ |
-| Linux pipe capacity | 默认容量以页数描述，实际字节数受页大小和管道用户限制影响 | Linux \`pipe(7)\`: https://man7.org/linux/man-pages/man7/pipe.7.html |
-| sudo 时间戳 | \`timestamp_timeout\` 控制认证时间戳有效期，不等于 \`NOPASSWD\` | sudoers manual: https://www.sudo.ws/docs/man/sudoers.man/ |
-| GNU coreutils \`cp/mv\` | \`--update=none\` 与 no-clobber 行为应按版本及选项语义区分，不能在同一教学路径中无解释地互相替代 | GNU Coreutils manual: https://www.gnu.org/software/coreutils/manual/coreutils.html |
-| PAM control | \`sufficient\` 的成功短路行为受此前 required 模块失败状态约束 | Linux-PAM \`pam.conf(5)\`: https://man7.org/linux/man-pages/man5/pam.conf.5.html |
-| \`newgrp\` | Arch 提供的 \`newgrp\` 是 util-linux 外部命令 | Arch Linux \`newgrp(1)\`: https://man.archlinux.org/man/newgrp.1 |
-| \`usermod -L\` | 锁定密码，不等于禁用所有账号认证方式 | shadow \`usermod(8)\`: https://man7.org/linux/man-pages/man8/usermod.8.html |
-| \`getfattr -d\` | 默认输出范围为 user namespace；\`-m -\` 可匹配所有命名空间 | Arch Linux \`getfattr(1)\`: https://man.archlinux.org/man/getfattr.1 |
-| GNU tar 路径处理 | 默认剥除绝对路径前导斜杠，并拒绝包含 \`..\` 路径分量的成员；不能泛化成所有归档均安全 | GNU tar manual: https://www.gnu.org/software/tar/manual/ |
-| GNU tar ACL | POSIX ACL 归档/恢复需启用 \`--acls\`，不能假定普通 tar 归档自动保存 ACL | GNU tar manual: https://www.gnu.org/software/tar/manual/html_node/ACLs.html |
+| Bash `cd` | 支持 `-L` 逻辑路径与 `-P` 物理路径语义 | GNU Bash Manual, Bourne Shell Builtins: https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html |
+| `command -v` | POSIX `-v` 用于报告 Shell 对命令名的解释/解析结果，不是 verbose | POSIX `command`: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/command.html |
+| Arch `file` | `file` 为独立工具/软件包，不属于 GNU coreutils 命令集 | Arch Linux package: https://archlinux.org/packages/extra/x86_64/file/ |
+| Linux pipe capacity | 默认容量以页数描述，实际字节数受页大小和管道用户限制影响 | Linux `pipe(7)`: https://man7.org/linux/man-pages/man7/pipe.7.html |
+| sudo 时间戳 | `timestamp_timeout` 控制认证时间戳有效期，不等于 `NOPASSWD` | sudoers manual: https://www.sudo.ws/docs/man/sudoers.man/ |
+| GNU coreutils `cp/mv` | `--update=none` 与 no-clobber 行为应按版本及选项语义区分，不能在同一教学路径中无解释地互相替代 | GNU Coreutils manual: https://www.gnu.org/software/coreutils/manual/coreutils.html |
+| PAM control | `sufficient` 的成功短路行为受此前 required 模块失败状态约束 | Linux-PAM `pam.conf(5)`: https://man7.org/linux/man-pages/man5/pam.conf.5.html |
+| `newgrp` | Arch 提供的 `newgrp` 是 util-linux 外部命令 | Arch Linux `newgrp(1)`: https://man.archlinux.org/man/newgrp.1 |
+| `usermod -L` | 锁定密码，不等于禁用所有账号认证方式 | shadow `usermod(8)`: https://man7.org/linux/man-pages/man8/usermod.8.html |
+| `getfattr -d` | 默认输出范围为 user namespace；`-m -` 可匹配所有命名空间 | Arch Linux `getfattr(1)`: https://man.archlinux.org/man/getfattr.1 |
+| GNU tar 路径处理 | 默认剥除绝对路径前导斜杠，并拒绝包含 `..` 路径分量的成员；不能泛化成所有归档均安全 | GNU tar manual: https://www.gnu.org/software/tar/manual/ |
+| GNU tar ACL | POSIX ACL 归档/恢复需启用 `--acls`，不能假定普通 tar 归档自动保存 ACL | GNU tar manual: https://www.gnu.org/software/tar/manual/html_node/ACLs.html |
 | GNU find exit status | 成功遍历但没有匹配项时仍可返回 0；错误时返回非零 | GNU find manual: https://www.gnu.org/software/findutils/manual/html_mono/find.html |
-| group membership | \`/etc/group\` 成员列表记录补充组成员；主组由 passwd 记录中的 GID 表示 | Arch \`group(5)\`: https://man.archlinux.org/man/group.5.en |
-| \`userdel -r\` | 删除家目录和邮件队列，故固定账号名练习必须防止误删既有账户 | Arch \`userdel(8)\`: https://man.archlinux.org/man/userdel.8 |
+| group membership | `/etc/group` 成员列表记录补充组成员；主组由 passwd 记录中的 GID 表示 | Arch `group(5)`: https://man.archlinux.org/man/group.5.en |
+| `userdel -r` | 删除家目录和邮件队列，故固定账号名练习必须防止误删既有账户 | Arch `userdel(8)`: https://man.archlinux.org/man/userdel.8 |
 | 历史来源 | 不同 Unix 版本手册与历史资料应按首次出现口径分别判读 | The Unix Heritage Society: https://www.tuhs.org/；Unix V1 manual archive: https://www.tuhs.org/Archive/Distributions/Research/Dennis_v1/ |
 
 ### 7.1 事实、推断与建议的区分
 
-- **事实**：以对应上游手册/规范/工具行为为准，例如 GNU find 成功无匹配仍返回 0、GNU tar 默认路径处理、\`usermod -L\` 的密码锁定语义。
+- **事实**：以对应上游手册/规范/工具行为为准，例如 GNU find 成功无匹配仍返回 0、GNU tar 默认路径处理、`usermod -L` 的密码锁定语义。
 - **教学判断**：例如某个知识单元虽在前文出现，但尚不足以支撑综合实验中的恢复任务。这属于基于章节内容和任务要求的教学分析，不应伪装成命令手册事实。
 - **建议方向**：例如在账号练习前加入名称冲突检查、失败即停止和清理验证；这是后续 Revision 可评估的方案，不代表本轮已经修改。
 
@@ -202,14 +202,14 @@
 以下表示本子项已检查相应教学内容，未发现足以单独列为候选的重大问题；不表示所有表达均无需改进：
 
 - 第 1–2 章的基础 Shell 使用、路径和工作目录概念总体形成了合理入门路径；但 CAND-001、004/016、015 涉及的具体命令语义问题仍保留。
-- 第 3 章文件对象、元数据和基本文件操作的主题顺序总体合理；但 \`file\` 工具归属及 \`cp/mv -n\` 说明存在局部问题。
+- 第 3 章文件对象、元数据和基本文件操作的主题顺序总体合理；但 `file` 工具归属及 `cp/mv -n` 说明存在局部问题。
 - 第 4 章文本处理命令具备组合教学基础；已记录示例重复及 vi/Vim 历史问题，不据此否定文本处理主线。
-- 第 6 章传统权限模型、目录权限、特殊位和 umask 具备后续深入授权教学所需的基础；umask 公式限定和 \`chmod\` 唯一入口说法需进一步修正。
+- 第 6 章传统权限模型、目录权限、特殊位和 umask 具备后续深入授权教学所需的基础；umask 公式限定和 `chmod` 唯一入口说法需进一步修正。
 - 第 7 章已覆盖 UID、ACL、Capabilities 和扩展属性等重要机制；主要问题集中在部分工具范围、实验可执行性和清理闭环。
-- 第 8–9 章已建立用户/组管理与 sudo 授权安全的主体结构；账号管理练习安全、\`newgrp\` 分类、\`usermod -L\` 语义及 PAM 解释仍需处理。第 9 章 sudoers 实验明确给出删除文件并复核语法的清理要求，因此 CAND-025 排除。
-- 第 10 章 Shell 环境与命令解析内容对后续综合使用有支撑作用；\`command -v\` 语义需与第 2 章统一。
+- 第 8–9 章已建立用户/组管理与 sudo 授权安全的主体结构；账号管理练习安全、`newgrp` 分类、`usermod -L` 语义及 PAM 解释仍需处理。第 9 章 sudoers 实验明确给出删除文件并复核语法的清理要求，因此 CAND-025 排除。
+- 第 10 章 Shell 环境与命令解析内容对后续综合使用有支撑作用；`command -v` 语义需与第 2 章统一。
 - 第 11 章尝试把文件、权限、文本处理、管道和回滚组合成综合实践，具备综合教学意图；但多个任务的先修、验证、退出状态和归档安全问题需要修订。
-- 第 12 章在本子项范围内完成正文检查；其 \`ps\` 历史来源表的归属问题并入 CAND-014。进程领域的系统教学深度由后续章节和全局综合进一步判断。
+- 第 12 章在本子项范围内完成正文检查；其 `ps` 历史来源表的归属问题并入 CAND-014。进程领域的系统教学深度由后续章节和全局综合进一步判断。
 
 ## 9. 未决事项、限制与未检查范围
 
@@ -219,7 +219,7 @@
 2. 统一正式 FR 编号、优先级和类别，并核对证据链。
 3. 判断 CAND-014 是否应拆分为历史来源表的系统性缺陷与个别命令错误；拆分应以不同根因/验收方式为依据，不为追求数量而拆分。
 4. 在全书命令知识地图中验证第 1–12 章的 L1–L4 标尺与后续领域是否一致。
-5. 对照 SR-002 及之后章节，检查 \`find\`、\`grep\`、权限、账号和 Shell 相关知识的后续深化是否构成有效递进。
+5. 对照 SR-002 及之后章节，检查 `find`、`grep`、权限、账号和 Shell 相关知识的后续深化是否构成有效递进。
 6. 由 SR-008/最终综合阶段核对第 102 章命令速查表与本子项实际命令教学内容。
 
 ### 9.2 限制
@@ -232,7 +232,7 @@
 
 ## 10. 子项结论
 
-**结论：SR-001 完成，建议将其状态标记为 \`completed\`。**
+**结论：SR-001 完成，建议将其状态标记为 `completed`。**
 
 第 1–12 章已完成本子项规定的正文检查、命令知识单元分析、难度与先修分析、教学位置与递进分析、练习/自检对应检查、技术事实核验、安全边界检查、候选发现复核和反向覆盖检查。
 
@@ -264,6 +264,6 @@
 
 ## 12. 本次进度更新记录
 
-- 2027-01-01：根据用户明确授权，将 \`review-plan.md\` 中 SR-001 状态更新为 \`in_progress\`，并记录执行快照与启动进度。
+- 2027-01-01：根据用户明确授权，将 `review-plan.md` 中 SR-001 状态更新为 `in_progress`，并记录执行快照与启动进度。
 - 2027-01-01：记录章节正文读取、初步候选发现和技术核验启动情况。
-- 2027-01-02：完成第 1–12 章实质审查、候选复核与反向覆盖检查；用户明确授权归档 SR-001 后，将本记录更新为 completed。权威状态同步记录于 \`review-plan.md\`。
+- 2027-01-02：完成第 1–12 章实质审查、候选复核与反向覆盖检查；用户明确授权归档 SR-001 后，将本记录更新为 completed。权威状态同步记录于 `review-plan.md`。
